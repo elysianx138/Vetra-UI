@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0-alpha.0
+
+Migrate Slide to Confirm, Slider, Switch, Checkbox and Select to native Vue. Preserve original slide/popup controllers and controls shaders/physics. Add v-model, native form/reset integration, keyboard behavior and lazy-rendered component variants. Add integration, SSR and upstream integrity checks.
+
+## 0.1.0-alpha.0 — showcase fix
 
 Remove inline usage snippets from the showcase so it focuses on interactive effects. Usage examples remain in README.md and AI.md.
 

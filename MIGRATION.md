@@ -2,13 +2,15 @@
 
 目标：以原版完整组件目录为范围，保留材质与动态效果，原生迁移到 Vue；此文件记录真实进度，不用简化 CSS 控件代替尚未迁移的效果。
 
-## 已接入首版
+## 已接入
 
-Button、Action Button、Tabs、Card、Badge、Sweep。Layer、Lens 和文字版 Swap 是构建块。
+Button、Action Button、Tabs、Card、Badge、Slide to Confirm、Slider、Switch、Checkbox、Select、Sweep。Layer、Lens 和文字版 Swap 是构建块。
 
-Layer / Lens / Badge 的原版 effect 内部渲染、输入处理和清理逻辑保持原样，仅将挂载、更新和卸载入口改为 Vue。Badge 的 `children` 文本参数改名为 `text`。Action Button 的状态、取消过期结果、尺寸观察、液滴状态、成功脉冲和标签计时迁到 Vue。
+Layer / Lens / Badge / Slide 的原版 effect 内部渲染、输入处理和清理逻辑保持原样，仅将挂载、更新和卸载入口改为 Vue。Badge 的 `children` 文本参数改名为 `text`。Action Button 的状态、取消过期结果、尺寸观察、液滴状态、成功脉冲和标签计时迁到 Vue。
 
-这些组件通过首次浏览器交互验证，并不表示原版所有属性和变体都已迁完。
+Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留 controls 的完整独立 renderer、GLSL 与原版 step / draw 方法。Slider 步进对齐到 min，使非零起点与原生 range 的表单步进一致。Vue 适配处理状态、生命周期、原生表单与键盘。
+
+这些组件通过浏览器交互验证，并不表示原版所有属性和变体都已迁完。
 
 ## 已知接口差异
 
@@ -18,15 +20,13 @@ Layer / Lens / Badge 的原版 effect 内部渲染、输入处理和清理逻辑
 - Swap 当前只迁移文本分支，任意节点替换与 Reveal 尚待迁移。
 - 暗色环境的完整 CSS 回退、主题预设与所有原版 demo 的视觉对照尚待补齐。
 
+- Select 当前选项标签为字符串，提供 option 插槽；尚未迁移原版任意节点标签接口。原生 Popover 不可用时退回 fixed 定位，所有原版极端布局与嵌套顶层场景仍需单独对照。
+- 新 controls 的主题、尺寸、颜色与主要光学参数已接入；Slider 图标改为 Vue 插槽。
+
 ## 尚待迁移
 
 | 原版组件 | 必须保留的重点 |
 | --- | --- |
-| Slide to Confirm | 拖动、弹回、成功状态、光与形变 |
-| Slider | 原 controls 物理与独立 WebGL runtime |
-| Switch | 原 controls 物理、拖动、甩动与独立 WebGL runtime |
-| Checkbox | 原 controls 绘制、选中动画与独立 WebGL runtime |
-| Select | 原版弹出、镜片与融合形变，键盘、定位、表单与 ARIA |
 | Button Group | 原版 Toolbar 行为、标签和图标变化 |
 | Dropdown Menu / Menu | 原版玻璃菜单、选项光与键盘导航 |
 | Popover | 原版弹出与融合形变、定位、关闭、焦点 |
@@ -39,4 +39,4 @@ Layer / Lens / Badge 的原版 effect 内部渲染、输入处理和清理逻辑
 
 ## 后续验收
 
-同背景、同尺寸、同操作对照原版和 Vue：静止、悬停、按压、拖动、松手、成功与失败、键盘、触屏和减少动态效果。手机小视口及 CPU 6 倍减速检查采样次数、纹理上传与延迟帧。在这些检查覆盖前不宣称全目录或全场景逐帧一致。
+同背景、同尺寸、同操作对照原版和 Vue：静止、悬停、按压、拖动、松手、成功与失败、键盘、触屏和减少动态效果。Select 已记录手机小视口、CPU 6 倍减速下的 GPU 绘制、纹理上传和帧回调间隔，稳定后绘制归零，但有长帧。原版对照、drawDom 次数和其他组件的完整手机 profile 仍待补齐，见 VALIDATION.md。在这些检查覆盖前不宣称全目录或全场景逐帧一致。

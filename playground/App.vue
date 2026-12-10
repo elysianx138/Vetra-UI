@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { ref, nextTick } from 'vue'
+import ComponentVariants from './ComponentVariants.vue'
+import NewComponents from './NewComponents.vue'
 import { GlassButton, GlassActionButton, GlassTabs, GlassCard, GlassBadge, GlassSwap, sweepPage, sweepFrom } from '../src'
 const range = ref<string|null>('week'), saved = ref(false), night = ref(false), reset = ref(0)
 const deploy = () => new Promise(resolve => setTimeout(resolve, 1400))
@@ -14,13 +16,14 @@ function theme(event: MouseEvent) {
     <header><a href="#">Vetra<span>UI</span></a><span>原生 Vue · 液态玻璃组件</span><a href="https://github.com/bilalgursen/liquid-glass">基于 Liquid Glass ↗</a></header>
     <section class="intro"><p>VUE 3 COMPONENT LIBRARY / ALPHA</p><h1>让界面，流动起来。</h1><p>保留原版的折射、形变与弹簧运动。直接放进你的 Vue 项目。</p></section>
     <div class="catalog">
-      <article><div class="caption"><h2>Button</h2><span>悬停 · 按压 · 拖拽拉伸</span></div><div class="stage stage-press"><div class="grid-lines" /><div class="button-row"><GlassButton size="lg" @click="saved = !saved"><GlassSwap :value="saved ? '已收藏' : '收藏灵感'" /></GlassButton><GlassButton material="tinted" size="lg" style="background:#171717">开始创作 <span>↗</span></GlassButton></div><span class="hint">按住按钮，向外拖动</span></div></article>
-      <article><div class="caption"><h2>Action Button</h2><span>液滴分离 · 融合 · 成功脉冲</span></div><div class="stage stage-action"><div class="blue-disc" /><div class="action-content"><span class="small-label">YOUR NEXT RELEASE</span><strong>把想法，变成作品。</strong><GlassActionButton :reset-key="reset" label="发布作品" pending-label="正在发布" success-label="发布成功" error-label="再试一次" :action="deploy" size="lg" material="tinted" style="background:#171717" /></div></div><button class="text-button" @click="reset++">重放融合效果 ↻</button></article>
-      <article><div class="caption"><h2>Tabs</h2><span>镜片游走 · 按住拖选 · 放大折射</span></div><div class="stage stage-tabs"><div class="calendar"><span>STUDIO CALENDAR</span><strong>留一点时间，给灵感。</strong><GlassTabs v-model="range" :options="options" label="日历范围" size="lg" /><p>{{ range === 'day' ? '今天 · 自由探索' : range === 'week' ? '这周 · 保持创造' : '这个月 · 完成一件作品' }}</p></div></div></article>
-      <article><div class="caption"><h2>Card + Badge</h2><span>边缘折射 · 毛玻璃 · 流动文字</span></div><div class="stage stage-card"><div class="orange-block" /><div class="blue-block" /><span class="backdrop-type">CREATE<br>EVERY DAY.</span><GlassCard class="weather-card"><div class="card-top"><span>杭州 / HANGZHOU</span><GlassBadge text="晴天" /></div><strong>24°</strong><p>微风，适合散步。</p><div class="card-bottom"><span>体感 25°</span><span>湿度 62%</span></div></GlassCard></div></article>
+      <article><div class="caption"><h2>Button</h2><span>悬停 · 按压 · 拖拽拉伸</span></div><div class="stage stage-press"><div class="grid-lines" /><div class="button-row"><GlassButton size="lg" @click="saved = !saved"><GlassSwap :value="saved ? '已收藏' : '收藏灵感'" /></GlassButton><GlassButton material="tinted" size="lg" style="background:#171717">开始创作 <span>↗</span></GlassButton></div><span class="hint">按住按钮，向外拖动</span></div><ComponentVariants kind="button"/></article>
+      <article><div class="caption"><h2>Action Button</h2><span>液滴分离 · 融合 · 成功脉冲</span></div><div class="stage stage-action"><div class="blue-disc" /><div class="action-content"><span class="small-label">YOUR NEXT RELEASE</span><strong>把想法，变成作品。</strong><GlassActionButton :reset-key="reset" label="发布作品" pending-label="正在发布" success-label="发布成功" error-label="再试一次" :action="deploy" size="lg" material="tinted" style="background:#171717" /></div></div><button class="text-button" @click="reset++">重放融合效果 ↻</button><ComponentVariants kind="action"/></article>
+      <article><div class="caption"><h2>Tabs</h2><span>镜片游走 · 按住拖选 · 放大折射</span></div><div class="stage stage-tabs"><div class="calendar"><span>STUDIO CALENDAR</span><strong>留一点时间，给灵感。</strong><GlassTabs v-model="range" :options="options" label="日历范围" size="lg" /><p>{{ range === 'day' ? '今天 · 自由探索' : range === 'week' ? '这周 · 保持创造' : '这个月 · 完成一件作品' }}</p></div></div><ComponentVariants kind="tabs"/></article>
+      <article><div class="caption"><h2>Card + Badge</h2><span>边缘折射 · 毛玻璃 · 流动文字</span></div><div class="stage stage-card"><div class="orange-block" /><div class="blue-block" /><span class="backdrop-type">CREATE<br>EVERY DAY.</span><GlassCard class="weather-card"><div class="card-top"><span>杭州 / HANGZHOU</span><GlassBadge text="晴天" /></div><strong>24°</strong><p>微风，适合散步。</p><div class="card-bottom"><span>体感 25°</span><span>湿度 62%</span></div></GlassCard></div><ComponentVariants kind="card"/></article>
+      <NewComponents/>
       <article class="wide"><div class="caption"><h2>Sweep</h2><span>原版波浪转场 · Vue 状态切换</span></div><div class="stage stage-sweep"><span>让每一次切换，都有回响。</span><GlassButton material="tinted" size="lg" style="background:#171717" @click="theme">切换画布 <span>→</span></GlassButton></div></article>
     </div>
-    <footer>Vetra UI · 0.1.0-alpha.0 <span>Vue 3 原生实现。原版引擎与运动源自 Bilal Abdullah Gürşen 的 MIT 开源项目。</span></footer>
+    <footer>Vetra UI · 0.2.0-alpha.0 <span>Vue 3 原生实现。原版引擎与运动源自 Bilal Abdullah Gürşen 的 MIT 开源项目。</span></footer>
   </main>
 </template>
 <style>

@@ -7,7 +7,8 @@ Vetra UI is a native Vue adaptation based on Liquid Glass, not an official Vue d
 - Source: https://github.com/bilalgursen/liquid-glass
 - Copyright (c) 2026 Bilal Abdullah Gürşen
 - License: MIT, reproduced in LICENSE.
-- The renderer, DOM snapshot, gather, sweep and wave sources are retained verbatim. Layer, lens and badge effect bodies are adapted into framework-independent mount functions and Vue lifecycles. Component layout, material constants and choreography are derived from the original components.
+- The renderer, DOM snapshot, gather, sweep and wave sources are retained verbatim. Layer, lens, badge and slide effect bodies are adapted into framework-independent mount functions and Vue lifecycles. Component layout, material constants and choreography are derived from the original components.
+- The controls renderer, GLSL, optics and draw helpers are retained verbatim; Switch / Slider / Checkbox reuse the original step and draw methods. The complete popup createMorph controller is preserved. Native Vue integration owns state, forms, keyboard and lifecycle.
 - UPSTREAM.json records the local reference commit and normalized SHA-256 checksums.
 
 ## Embedded effect attributions

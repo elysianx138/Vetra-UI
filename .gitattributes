@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Preserve the upstream physics helper verbatim, including its final blank line.
+src/core/controls/glass/physics.ts whitespace=-blank-at-eof

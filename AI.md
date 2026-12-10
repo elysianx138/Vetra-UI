@@ -1,10 +1,10 @@
 # 给 AI 的 Vetra UI 使用说明
 
-这是原生 Vue 3 组件库，处于首批迁移 Alpha。不要生成 React，也不要用普通 CSS 毛玻璃替代组件引擎。不要擅自修改 shader、弹簧、光学与运动参数。
+这是原生 Vue 3 组件库，处于持续迁移的 Alpha。不要生成 React，也不要用普通 CSS 毛玻璃替代组件引擎。不要擅自修改 shader、弹簧、光学与运动参数。
 
 目前尚未发布 npm。先在本仓库运行 `pnpm pack --pack-destination artifacts`，再在用户项目中用本地 tgz 安装。导入 `vetra-ui` 和 **`vetra-ui/style.css`**。不需要 Tailwind。
 
-已实现：GlassButton、GlassActionButton、GlassTabs、GlassCard、GlassBadge；构建块 GlassLayer、GlassLens、文本版 GlassSwap；函数 sweepPage、sweepFrom、setGlassTempo、lightGlass、followGlass。
+已实现：GlassButton、GlassActionButton、GlassTabs、GlassCard、GlassBadge、GlassSlideToConfirm、GlassSlider、GlassSwitch、GlassCheckbox、GlassSelect；构建块 GlassLayer、GlassLens、文本版 GlassSwap；函数 sweepPage、sweepFrom、setGlassTempo、lightGlass、followGlass。
 
 GlassButton 使用默认插槽。GlassActionButton 使用字符串 `label` 属性以及 `action` 函数属性，异步动作返回 Promise，成功/失败标签用 `success-label` / `error-label`。GlassTabs 使用 `v-model`、`options` 和必须提供的 `label`。
 
@@ -12,6 +12,12 @@ GlassButton 使用默认插槽。GlassActionButton 使用字符串 `label` 属�
 
 GlassBadge 使用 `text` 属性。Card 默认插槽放内容，尺寸和内边距用用户自己的 CSS。Button 和 ActionButton 用 `material="tinted"` 加自己的 background/text color 设置有色玻璃。
 
-原生 input、dialog、select、slider、switch、toast 等尚未迁移，不能虚构这些导出；见 MIGRATION.md。所有属性类型由 SFC 生成，安装后的声明文件是 API 依据。
+GlassInput、GlassDialog、GlassToast 等尚未迁移，不能虚构这些导出；见 MIGRATION.md。所有属性类型由 SFC 生成，安装后的声明文件是 API 依据。
 
 背景优先使用纯色、文字与普通 DOM 色块。原版快照不能准确捕获 CSS 渐变、滤镜、遮罩、旋转等。只在动态背景确有需要时开启 Card 的 `live`。不要为每个组件再创建 WebGL2 上下文。
+
+GlassSlider 的 v-model 是数字，GlassSwitch / GlassCheckbox 是布尔值，GlassSelect 是 string | null。提供 label 作为可见标签与无障碍名称；name 接原生表单，disabled 禁止交互。Select 的 options 是 {value,label,disabled?}[]，label 是字符串。
+
+GlassSlideToConfirm 使用字符串 label 和 confirm 函数属性；confirm 返回 Promise。不要用 @confirm 替代异步函数。使用 pending-label / success-label / error-label 定制状态，reset-after 自动恢复，组件实例 reset() 手动恢复。
+
+Slider、Switch、Checkbox 必须使用原 controls 独立 renderer；不要改成 engine.ts 的通用表面。现有两类引擎都各自共享上下文，不能每个组件创建新上下文。

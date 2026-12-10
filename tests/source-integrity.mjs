@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import ts from 'typescript'
 const hash = text => createHash('sha256').update(text.replaceAll('\r\n','\n')).digest('hex')
 const manifest = JSON.parse(await readFile(new URL('../UPSTREAM.json',import.meta.url),'utf8'))
 for (const [name, expected] of Object.entries(manifest.unchanged)) {
@@ -13,6 +14,24 @@ for (const [name, item] of Object.entries(manifest.adapted)) {
   const to = source.indexOf('\n    }\n',source.lastIndexOf('    return () => {')) + '\n    }\n'.length
   assert.equal(hash(source.slice(from,to)),item.effectBodySha256,name+' original motion body changed')
 }
+for (const [name,item] of Object.entries(manifest.blocks ?? {})) {
+  const source=(await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')).replaceAll('\r\n','\n')
+  assert.equal(hash(source.slice(source.indexOf(item.start),source.indexOf(item.end))),item.sha256,name+' original effect body changed')
+}
+function find(source,predicate){
+  const file=ts.createSourceFile('source.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX)
+  let text
+  function visit(node){if(predicate(node)){text=node.getText(file);return}ts.forEachChild(node,visit)}
+  visit(file);return text
+}
+for(const [name,item]of Object.entries(manifest.functions ?? {})){
+  const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')
+  assert.equal(hash(find(source,n=>ts.isFunctionDeclaration(n)&&n.name?.text===item.name)),item.sha256,name+' original controller changed')
+}
+for(const [name,item]of Object.entries(manifest.methods ?? {})){
+  const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')
+  for(const [method,expected]of Object.entries(item.hashes))assert.equal(hash(find(source,n=>ts.isMethodDeclaration(n)&&n.name.getText()===method)),expected,name+' '+method+' changed')
+}
 async function check(directory) {
   for (const entry of await readdir(directory,{withFileTypes:true})) {
     const path = new URL(entry.name+(entry.isDirectory()?'/':''),directory)
@@ -24,4 +43,4 @@ async function check(directory) {
 }
 await check(new URL('../src/',import.meta.url))
 await check(new URL('../dist/',import.meta.url))
-console.log('PASS upstream: unchanged engines/sweep, original complete layer/lens/badge effect bodies, no React imports in source or distribution')
+console.log('PASS upstream: unchanged engines/controls shaders; original layer/lens/badge/slide/popup logic and controls step/draw methods; no React imports')

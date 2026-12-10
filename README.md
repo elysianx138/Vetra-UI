@@ -4,7 +4,7 @@
 
 保留原版 WebGL2 着色器、弹簧与运动逻辑，把 React 组件层迁移到 Vue。运行时依赖 Vue，不包含 React、React DOM、Three.js，也没有把原版 React 组件嵌入 Vue。
 
-**当前版本：`0.1.0-alpha.0`。这是首批组件迁移版本，尚未覆盖原版完整目录，也尚未发布 npm。** `vetra-ui` 是本地包名，暂时不要运行 `pnpm add vetra-ui` 从公共注册表安装。
+**当前版本：`0.2.0-alpha.0`。这是持续迁移中的 Alpha 版本，尚未覆盖原版完整目录，也尚未发布 npm。** `vetra-ui` 是本地包名，暂时不要运行 `pnpm add vetra-ui` 从公共注册表安装。
 
 ## 本地开发
 
@@ -28,7 +28,7 @@ pnpm pack --pack-destination artifacts
 然后在自己的 Vue 项目安装这个真实文件（替换成自己的绝对路径）：
 
 ```sh
-pnpm add /path/to/vetra-ui-0.1.0-alpha.0.tgz
+pnpm add /path/to/vetra-ui-0.2.0-alpha.0.tgz
 ```
 
 ```vue
@@ -64,7 +64,7 @@ async function publish() {
 
 **样式需要显式导入 `vetra-ui/style.css`。** 不需要 Tailwind 或全局注册插件。尺寸、属性和事件类型来自 Vue 源码生成的声明文件。
 
-## 首版迁移内容
+## 已接入的组件与效果
 
 | 导出 | 原版效果与 Vue 接口 |
 | --- | --- |
@@ -73,22 +73,61 @@ async function publish() {
 | `GlassTabs` | 原版运动镜片、折射、按住拖选；`v-model`、`options`、`label`、`orientation`、`name`、键盘方向键和 Home / End；`option` 插槽 |
 | `GlassCard` | 原版径向边缘折射、材质参数与阴影；`material`、`tint`、`blur`、`live`、`optics`、默认插槽 |
 | `GlassBadge` | 原版玻璃内流动文字与父容器悬停加速；`text`、`dotColor`、`speed`、`tint` |
+| `GlassSlideToConfirm` | 原版液态拖动、提前松手回弹、膜形变、确认收拢与成功图标；`label`、`confirm`、`threshold`、`pendingLabel`、`successLabel`、`errorLabel`、`resetAfter`、`hint`、`shimmer`、`size`、`fill`、`mirror`、`color`；实例 `reset()`，`@success` / `@error` |
+| `GlassSlider` | 原 controls 透明镜片、速度拉伸与弹簧；数字 `v-model`、`label`、`min` / `max` / `step`、`size`、`color`、`theme`、`name`、`disabled`，`lensScale` / `restFrost` / 光学与运动参数；`start-icon` / `end-icon` 插槽 |
+| `GlassSwitch` | 原 controls 白色胶囊、拖动甩动与镜片膨胀；布尔 `v-model`、`label`、`description`、`size`、`color`、`theme`、`labelSide`、`name`、`required`、`disabled`、`lensScale` / `refraction` / `knobBounce` |
+| `GlassCheckbox` | 原 controls 玻璃盖帽、勾线绘制与按压；布尔 `v-model`、`label`、`description`、`shape`、`size`、`color`、`theme`、`name`、`required`、`disabled`、`swell` |
+| `GlassSelect` | 原版触发器与列表之间的伸展、细颈分离与回融；字符串或 null `v-model`、`label`、`options`、`placeholder`、`name`、`required`、`disabled`、`tempo`；原生 Popover 顶层与键盘 / 输入首字母查找 / 禁用项跳过，`option` 插槽 |
 | `GlassLayer` / `GlassLens` | 可复用的 Vue 渲染层，非 React 桥接 |
 | `GlassSwap` | 文本变更后的原版逐字模糊入场；`value` 接收字符串或数字。本版尚未支持原版任意节点的自动识别替换 |
 | `sweepPage` / `sweepFrom` | 原版波浪转场函数，可在 `change` 回调内更新 Vue 状态；异步变化应返回 Promise 并等待 Vue `nextTick()` |
 | `setGlassTempo` / `lightGlass` / `followGlass` | 原版节奏、落地光和布局跟随辅助函数 |
 
-完整范围与差异见 [MIGRATION.md](./MIGRATION.md)。不能用这张首版表推断原版其余组件已经可用。
+完整范围与差异见 [MIGRATION.md](./MIGRATION.md)。尚未列出的原版组件仍不能导入使用。
+
+
+## 变体展示
+
+展示页中展开组件下方的“更多变体”。Button 提供材质、颜色、透明度、尺寸、前后图标、纯图标、拖拽和禁用示例；Action Button、Tabs、Card、Badge 也有对应参数展示。Slider、Switch、Checkbox、Select 可以调整镜片、回弹、形状或节奏。展开前不挂载额外演示，避免让未查看的变体占用渲染资源。
+
+## 新组件调用示例
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassSlider, GlassSwitch, GlassCheckbox, GlassSelect, GlassSlideToConfirm } from 'vetra-ui'
+import 'vetra-ui/style.css'
+const volume = ref(50)
+const enabled = ref(false)
+const checked = ref(true)
+const role = ref<string | null>('designer')
+const roles = [{ value: 'designer', label: '设计师' }, { value: 'developer', label: '开发者' }]
+async function confirm() {
+  // 返回真实异步工作；reject 时组件恢复到可重试状态。
+}
+</script>
+<template>
+  <GlassSlider v-model="volume" label="音量" name="volume" />
+  <GlassSwitch v-model="enabled" label="专注模式" name="focus" />
+  <GlassCheckbox v-model="checked" label="记住选择" name="remember" />
+  <GlassSelect v-model="role" label="身份" :options="roles" name="role" />
+  <GlassSlideToConfirm label="滑动确认" :confirm="confirm" pending-label="处理中" success-label="完成" />
+</template>
+```
+
+Slider 默认值为 50，Switch 为 false，Checkbox 为 true，Select 为 null；都可以不传 v-model 作为非受控控件使用。表单重置恢复到组件挂载时的初始值。`@change` 供观察交互使用，双向绑定使用 `v-model`。Slide 的 `confirm` 必须返回异步工作的 Promise；动作只在拇指到达终点后开始。
+
+Select 使用原版液态弹层控制器，Vue 层负责原生 Popover、定位、键盘与表单连接。支持原生 Popover 的浏览器中弹层位于顶层；旧浏览器退回固定定位，不承诺跨越其他原生顶层弹窗。当前文字标签通过字符串选项提供，`option` 插槽可自定义选项内容。
 
 ## 效果和性能
 
-共享原版 WebGL2 上下文；静态表面休眠，离屏表面不绘制。`live` 只用于背景确实逐帧变化的场景，会持续产生采样与绘制成本。Vue 本身不会消除 WebGL 的 GPU 开销。
+基础玻璃共享原版 WebGL2 上下文；Slider、Switch、Checkbox 保留原版 controls 的另一个共享上下文与原样着色器。静态表面休眠，离屏表面不绘制。`live` 只用于背景确实逐帧变化的场景，会持续产生采样与绘制成本。Vue 本身不会消除 WebGL 的 GPU 开销。
 
 原版页面采样器支持普通 DOM、文字、平面色块等。CSS 渐变、滤镜、遮罩、旋转等背景不能保证被准确采样；建议像演示一样使用纯色与普通 DOM 元素。没有 WebGL2 或上下文丢失时退回 CSS；减少动态效果设置沿用原版降级。
 
 `GlassBadge` 的文字流动是持续动效，会在可见时持续绘制。页面级 Sweep / Gather 使用自己的上下文，沿用原版设计，不属于组件共用的那个上下文。
 
-源码级引擎与渲染逻辑校验不等于所有场景已经逐帧视觉一致。当前验收覆盖本仓库演示、输入交互与降级；后续按组件增加原版与 Vue 版的视觉对照。
+源码级引擎与渲染逻辑校验不等于所有场景已经逐帧视觉一致。当前验收覆盖本仓库演示、输入交互、表单重置、原生表单提交值与降级；后续按组件增加原版与 Vue 版的视觉对照。
 
 ## 检查与构建
 
@@ -97,11 +136,15 @@ pnpm build
 pnpm test
 pnpm build:playground
 pnpm test:package
+# 可选：手机视口、CPU 6 倍减速的 Select 场景记录
+pnpm perf:phone
 # 启动 pnpm dev 后，在另一终端运行：
 pnpm test:browser
 ```
 
 浏览器检查使用 Playwright。Windows 默认使用已安装的 Chrome；其他系统先运行 `pnpm exec playwright install chromium`。也可用 `CHROME` 指定可执行文件。浏览器截图与报告输出到忽略跟踪的 `artifacts/`。
+
+本轮结果与限制见 [VALIDATION.md](./VALIDATION.md)。手机减速场景已确认静止后停止绘制，但仍记录到长帧，不能据此宣称低端设备流畅。
 
 ## 来源与许可
 
