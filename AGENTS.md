@@ -1,6 +1,6 @@
 # Vetra UI
 
-This is an independent native Vue 3 adaptation of Liquid Glass. Read README.md, MIGRATION.md and UPSTREAM.json before changes.
+This is an independent native Vue 3 adaptation of Liquid Glass. Read HANDOFF.md, README.md, MIGRATION.md and UPSTREAM.json before changes. ROADMAP.md records the next GitHub and demo-site phase; its planned items are not shipped features.
 
 - Use pnpm. Build with `pnpm build`, run `pnpm test` and `pnpm build:playground`. Run browser checks after interaction/rendering changes.
 - Preserve original rendering, optics, spring constants and motion choreography. Do not replace pending components with generic CSS glass.

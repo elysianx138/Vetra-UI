@@ -2,6 +2,8 @@
 
 [English](./README.en.md) · 简体中文 · [兼容范围](./COMPATIBILITY.md) · [GitHub 与宣传准备](./LAUNCH.md)
 
+维护与接手：[项目现状](./HANDOFF.md) · [GitHub 与演示站下一阶段计划](./ROADMAP.md)
+
 ![Vetra UI 的真实 Vue 渲染预览](./docs/assets/showcase.png)
 
 基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 渲染底座的原生 Vue 3 液态玻璃组件库。
