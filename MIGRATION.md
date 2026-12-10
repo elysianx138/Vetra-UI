@@ -4,7 +4,7 @@
 
 ## 已接入
 
-Button、Action Button、Tabs、Card、Badge、Slide to Confirm、Slider、Switch、Checkbox、Select、Sweep。Layer、Lens 和文字版 Swap 是构建块。
+Button、Action Button、Tabs、Card、Badge、Slide to Confirm、Slider、Switch、Checkbox、Select、Button Group、Dropdown Menu、Popover、Menu、Search、Sweep。Layer、Lens 和文字版 Swap 是构建块。
 
 Layer / Lens / Badge / Slide 的原版 effect 内部渲染、输入处理和清理逻辑保持原样，仅将挂载、更新和卸载入口改为 Vue。Badge 的 `children` 文本参数改名为 `text`。Action Button 的状态、取消过期结果、尺寸观察、液滴状态、成功脉冲和标签计时迁到 Vue。
 
@@ -17,20 +17,21 @@ Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留
 - Button 的 `asChild` 尚未迁移，当前固定渲染原生 button。异步行为通过 `action` 属性提供，不能依赖 `@click` 监听器的 Promise 返回值自动进入 pending。
 - Action Button 的标签目前是字符串属性，图标提供插槽；尚未提供原版任意 ReactNode 标签对应的通用 Vue 节点接口。
 - Tabs 采用原生 radiogroup、Vue v-model 与隐藏表单值；保留键盘及拖拽选择。当前不依赖 React UI SDK，后续审查复杂输入边界和辅助技术行为。
-- Swap 当前只迁移文本分支，任意节点替换与 Reveal 尚待迁移。
+- Swap 当前只迁移文本分支，任意节点替换尚待迁移；Reveal 的保留图标与替换图标分支现已接入 Vue。
 - 暗色环境的完整 CSS 回退、主题预设与所有原版 demo 的视觉对照尚待补齐。
 
 - Select 当前选项标签为字符串，提供 option 插槽；尚未迁移原版任意节点标签接口。原生 Popover 不可用时退回 fixed 定位，所有原版极端布局与嵌套顶层场景仍需单独对照。
 - 新 controls 的主题、尺寸、颜色与主要光学参数已接入；Slider 图标改为 Vue 插槽。
 
+- Button Group 复用原 Layer，保留原版尺寸、共享运动、Reveal 时序与 followGlass；Vue Toolbar 行为独立实现。嵌套外层使用 separate，不自动推断；asChild 与整组作为菜单触发面的高级组合尚未迁移。
+- Dropdown / Popover / Menu 分别使用原 createMorph 的 stretch / morph / grow，控制器与常量保持原样；Vue 层负责定位、原生 Popover、生命周期与键盘。菜单接口采用 items 数据结构，Popover 采用内容插槽；并非原版 React compound API 逐字翻译。
+- Menu 已接入勾选、单选、分隔、标签和子菜单；复杂 RTL、动态嵌套布局与辅助技术仍需扩大验证。
+- Search 的排名、折叠、光学参数和高度弹簧驱动保持原版逻辑；查询与 layer 使用 v-model，图标使用字符串或 Vue 插槽。只保留远端 Promise 的活跃结果，IME 和 stale 请求已验证。普通文本自动 Swap 已接入 Button Group；任意 VNode 替换仍不是完整原版分支。
+
 ## 尚待迁移
 
 | 原版组件 | 必须保留的重点 |
 | --- | --- |
-| Button Group | 原版 Toolbar 行为、标签和图标变化 |
-| Dropdown Menu / Menu | 原版玻璃菜单、选项光与键盘导航 |
-| Popover | 原版弹出与融合形变、定位、关闭、焦点 |
-| Search | 原版展开、搜索结果、液滴链与键盘行为 |
 | Input / Input Error | 原版清空液滴、校验摇动与错误提示弹簧 |
 | Dialog | 原版磨砂、进出场、焦点捕获与 Alert 变体 |
 | Accordion | 原版 pill / tiles 尺寸弹簧，在 engine.drive 同帧运行 |

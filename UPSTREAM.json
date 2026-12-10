@@ -39,6 +39,13 @@
       "start": "    const root = rootRef.current",
       "end": "\n };const dispose=mount();",
       "sha256": "f3bac91eb995cc8649f3eca3d1c1aea48d7e6aa5a873dba1062f6c2855c66588"
+    },
+    "search.ts": {
+      "source": "glass-search.tsx",
+      "start": "    const el = host.current",
+      "end": "\n}\n",
+      "sha256": "a2eaa7f191c3abd2ff0b44129855d3d3ac5c4860b67ad34cc9762b186c869020",
+      "normalization": "HEIGHT renamed SEARCH_HEIGHT; lifecycle entry point adapted"
     }
   },
   "functions": {
@@ -46,6 +53,11 @@
       "name": "createMorph",
       "source": "glass-popup.tsx",
       "sha256": "34245901218f539068d4881e36c6438dceb2c187e609b463b3b88ec1189629cd"
+    },
+    "search.ts": {
+      "source": "glass-search.tsx",
+      "name": "rank",
+      "sha256": "de89f8c4d050b26a57ddd39385a2f6618fe03ece27d2744eb131621b495f40ff"
     }
   },
   "methods": {
@@ -68,6 +80,17 @@
       "hashes": {
         "step": "fb6599e1c710c360fcae1f88299f91f82032bbf4e1edaaeb1c63303f0f087710",
         "draw": "f2a059b6b159c6753e20b988388c4900d9fd23e5e1a55f9493666a2be3903ace"
+      }
+    }
+  },
+  "variables": {
+    "search.ts": {
+      "source": "glass-search.tsx",
+      "hashes": {
+        "SEARCH": "325ff75322e28a857f2e7b2a8677df5188bdc5f448696c6cde04da1c3e04490a",
+        "SEARCH_QUICK": "da08f5f63334b6440c7cd7087cfb2ce6b9196ba16b1d43b58b21ea8e7085bbca",
+        "SEARCH_OPTICS": "8ede5cf00c1c980fde55e822eb2a80819476471e45047131991f91dc18718049",
+        "fold": "f2e9ab8dc806f86f12b5791233fb4eea88d6d95bd85902f528b81ec62486e802"
       }
     }
   }

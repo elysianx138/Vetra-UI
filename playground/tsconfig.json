@@ -1,4 +1,4 @@
 {
   "extends": "../tsconfig.json",
-  "include": ["./main.ts", "./validation.ts", "./**/*.vue", "../src/**/*.ts", "../src/**/*.vue"]
+  "include": ["./main.ts", "./validation.ts", "./third-validation.ts", "./**/*.vue", "../src/**/*.ts", "../src/**/*.vue"]
 }

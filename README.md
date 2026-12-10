@@ -1,10 +1,14 @@
 # Vetra UI
 
+[English](./README.en.md) · 简体中文 · [兼容范围](./COMPATIBILITY.md) · [GitHub 与宣传准备](./LAUNCH.md)
+
+![Vetra UI 的真实 Vue 渲染预览](./docs/assets/showcase.png)
+
 基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 渲染底座的原生 Vue 3 液态玻璃组件库。
 
 保留原版 WebGL2 着色器、弹簧与运动逻辑，把 React 组件层迁移到 Vue。运行时依赖 Vue，不包含 React、React DOM、Three.js，也没有把原版 React 组件嵌入 Vue。
 
-**当前版本：`0.2.0-alpha.0`。这是持续迁移中的 Alpha 版本，尚未覆盖原版完整目录，也尚未发布 npm。** `vetra-ui` 是本地包名，暂时不要运行 `pnpm add vetra-ui` 从公共注册表安装。
+**当前版本：`0.3.0-alpha.0`。这是持续迁移中的 Alpha 版本，尚未覆盖原版完整目录，也尚未发布 npm。** `vetra-ui` 是本地包名，暂时不要运行 `pnpm add vetra-ui` 从公共注册表安装。
 
 ## 本地开发
 
@@ -28,7 +32,7 @@ pnpm pack --pack-destination artifacts
 然后在自己的 Vue 项目安装这个真实文件（替换成自己的绝对路径）：
 
 ```sh
-pnpm add /path/to/vetra-ui-0.2.0-alpha.0.tgz
+pnpm add /path/to/vetra-ui-0.3.0-alpha.0.tgz
 ```
 
 ```vue
@@ -78,6 +82,11 @@ async function publish() {
 | `GlassSwitch` | 原 controls 白色胶囊、拖动甩动与镜片膨胀；布尔 `v-model`、`label`、`description`、`size`、`color`、`theme`、`labelSide`、`name`、`required`、`disabled`、`lensScale` / `refraction` / `knobBounce` |
 | `GlassCheckbox` | 原 controls 玻璃盖帽、勾线绘制与按压；布尔 `v-model`、`label`、`description`、`shape`、`size`、`color`、`theme`、`name`、`required`、`disabled`、`swell` |
 | `GlassSelect` | 原版触发器与列表之间的伸展、细颈分离与回融；字符串或 null `v-model`、`label`、`options`、`placeholder`、`name`、`required`、`disabled`、`tempo`；原生 Popover 顶层与键盘 / 输入首字母查找 / 禁用项跳过，`option` 插槽 |
+| `GlassButtonGroup` | 原版共享玻璃、Toolbar 漫游焦点、文字替换；`label`、`size`、`orientation`、`material`、`tint`、`disabled`、`loop`、`tempo`；`GlassButtonGroupItem`、`Separator`、`Text`，Item 的 `reveal` 保留原版词语展开与触屏停留 |
+| `GlassDropdownMenu` | 原版 stretch 及 `over="center" / "edge"` morph；`label`、`items`、`v-model:open`、`from`、`tempo`、`side`、`align`、`width`、`disabled`；`@select`、`@action-error`、`trigger` / `item` 内容插槽 |
+| `GlassPopover` | 原版原位变形与标签归位；`label`、`title`、`description`、`v-model:open`、`over`、`from`、`side`、`align`、`width`；默认插槽提供 `{ close, open }`，触发器内容插槽为 `trigger` |
+| `GlassMenu` | 原版 grow 轮廓生长；`items` 支持 action / checkbox / radio / separator / label / submenu；`v-model:checked` 是选中 id 数组，`v-model:radio-values` 是 group → value 对象；支持键盘子菜单、关闭层级与方向定位 |
+| `GlassSearch` | 原版液滴链、磨砂、排名、补全及结果高度弹簧；字符串 `v-model`、`v-model:layer`、`layers`、`label`、`placeholder`、`action`、`layersAfter`、`arrive`、`limit`、`material`、`tint`、`blur`、`optics`、`tempo`、`disabled`；支持 IME、AbortSignal、远端取消、异步失败保留查询，`icon` / `layer-icon` / `empty` 插槽 |
 | `GlassLayer` / `GlassLens` | 可复用的 Vue 渲染层，非 React 桥接 |
 | `GlassSwap` | 文本变更后的原版逐字模糊入场；`value` 接收字符串或数字。本版尚未支持原版任意节点的自动识别替换 |
 | `sweepPage` / `sweepFrom` | 原版波浪转场函数，可在 `change` 回调内更新 Vue 状态；异步变化应返回 Promise 并等待 Vue `nextTick()` |
@@ -118,6 +127,51 @@ async function confirm() {
 Slider 默认值为 50，Switch 为 false，Checkbox 为 true，Select 为 null；都可以不传 v-model 作为非受控控件使用。表单重置恢复到组件挂载时的初始值。`@change` 供观察交互使用，双向绑定使用 `v-model`。Slide 的 `confirm` 必须返回异步工作的 Promise；动作只在拇指到达终点后开始。
 
 Select 使用原版液态弹层控制器，Vue 层负责原生 Popover、定位、键盘与表单连接。支持原生 Popover 的浏览器中弹层位于顶层；旧浏览器退回固定定位，不承诺跨越其他原生顶层弹窗。当前文字标签通过字符串选项提供，`option` 插槽可自定义选项内容。
+
+
+## 按钮组、弹层与搜索
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassButtonGroup, GlassButtonGroupItem, GlassDropdownMenu, GlassPopover, GlassMenu, GlassSearch } from 'vetra-ui'
+import 'vetra-ui/style.css'
+const query = ref('')
+const checked = ref<string[]>(['guides'])
+const radioValues = ref<Record<string, string>>({ view: 'grid' })
+const actions = [{ id: 'copy', label: '复制' }, { id: 'delete', label: '删除', destructive: true }]
+const settings = [
+  { id: 'guides', label: '显示参考线', type: 'checkbox' as const },
+  { id: 'grid', label: '网格', type: 'radio' as const, group: 'view', value: 'grid' },
+  { id: 'export', label: '导出', type: 'submenu' as const, children: [{ id: 'png', label: 'PNG' }] },
+]
+const layers = [{ value: 'local', label: '本地', icon: '◈', items: [{ value: 'button', label: 'Glass Button', keywords: ['按钮'] }] }]
+</script>
+<template>
+  <GlassButtonGroup label="作品操作">
+    <GlassButtonGroupItem reveal="返回">←</GlassButtonGroupItem>
+    <GlassButtonGroupItem>保存</GlassButtonGroupItem>
+  </GlassButtonGroup>
+  <GlassDropdownMenu label="管理作品" :items="actions" @select="console.log($event.id)" />
+  <GlassPopover label="提醒我" title="什么时候？">
+    <template #default="{ close }"><button data-glass-pick="" @click="close()">明天上午</button></template>
+  </GlassPopover>
+  <GlassMenu v-model:checked="checked" v-model:radio-values="radioValues" label="设置" :items="settings" />
+  <GlassSearch v-model="query" label="搜索" :layers="layers" />
+</template>
+```
+
+`GlassMenuEntry` 的 id 必须在所在列表唯一。菜单项 `action` 可返回 Promise，处理期间防止重复选择；失败通过 `action-error` 发出，菜单保留。普通项默认选择后关闭，checkbox / radio 默认保留，`closeOnSelect` 可覆盖。`trigger` 插槽替换按钮内容，不是在里面再放一个按钮。
+
+远端 Search layer 提供 `search(query, signal)`，查询变化和卸载会 abort 旧请求。`action(item, layer)` 返回真实异步工作；失败保留查询并发出 `error`，成功后清空未被用户再次修改的文本。`search-error` 报告 provider 错误。`icon` / `layer-icon` 插槽可放 Vue 图标；数据中的 icon 使用字符串。
+
+嵌套 Button Group 时，外层显式设置 `separate`，内层各有自己的玻璃。现阶段不包含原版 `asChild` 或整组成为菜单触发面的组合，见迁移清单。
+
+## 兼容与宣传入口
+
+目标为 Vue 3.5+ Web 项目。真实安装包已经验证 Vue 3.5.0、3.5.26；Chromium 和 Playwright WebKit 基础交互与绘制通过。Nuxt、真实 iPhone、国内 App WebView 和其他 UI 框架混用尚未认证，详见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
+
+中英文 README 与 GitHub Pages 手动工作流已准备，`pnpm build:site` 构建只含展示页的静态站点。当前仓库仍私有，在线站点和 npm 均未公开发布，宣传顺序见 [LAUNCH.md](./LAUNCH.md)。
 
 ## 效果和性能
 

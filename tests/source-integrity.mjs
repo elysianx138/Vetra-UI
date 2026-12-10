@@ -16,7 +16,8 @@ for (const [name, item] of Object.entries(manifest.adapted)) {
 }
 for (const [name,item] of Object.entries(manifest.blocks ?? {})) {
   const source=(await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')).replaceAll('\r\n','\n')
-  assert.equal(hash(source.slice(source.indexOf(item.start),source.indexOf(item.end))),item.sha256,name+' original effect body changed')
+  const from=source.indexOf(item.start)
+  assert.equal(hash(source.slice(from,source.indexOf(item.end,from))),item.sha256,name+' original effect body changed')
 }
 function find(source,predicate){
   const file=ts.createSourceFile('source.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX)
@@ -31,6 +32,14 @@ for(const [name,item]of Object.entries(manifest.functions ?? {})){
 for(const [name,item]of Object.entries(manifest.methods ?? {})){
   const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')
   for(const [method,expected]of Object.entries(item.hashes))assert.equal(hash(find(source,n=>ts.isMethodDeclaration(n)&&n.name.getText()===method)),expected,name+' '+method+' changed')
+}
+for(const [name,item]of Object.entries(manifest.variables ?? {})){
+  const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8'),file=ts.createSourceFile('source.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX)
+  for(const [variable,expected]of Object.entries(item.hashes)){
+    let value
+    function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText()===variable)value=n.initializer.getText(file);else ts.forEachChild(n,visit)}
+    visit(file);assert.equal(hash(value),expected,name+' '+variable+' changed')
+  }
 }
 async function check(directory) {
   for (const entry of await readdir(directory,{withFileTypes:true})) {

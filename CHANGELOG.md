@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0-alpha.0
+
+Migrate Button Group, Dropdown Menu, Popover, Menu and Search. Reuse original shared glass and popup controllers, port Reveal/text swaps and the original search ranking/optics/height driver. Add native Vue keyboard and nested-menu models, abortable search, IME and async action validation. Verify Vue 3.5.0/3.5.26 tarball consumers and Chromium/WebKit interactions. Prepare English README, compatibility/launch guides and an undispatched public-site workflow.
+
 ## 0.2.0-alpha.0
 
 Migrate Slide to Confirm, Slider, Switch, Checkbox and Select to native Vue. Preserve original slide/popup controllers and controls shaders/physics. Add v-model, native form/reset integration, keyboard behavior and lazy-rendered component variants. Add integration, SSR and upstream integrity checks.

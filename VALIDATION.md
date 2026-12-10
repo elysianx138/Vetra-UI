@@ -1,4 +1,17 @@
-# 0.2.0-alpha.0 validation
+# Validation
+
+## 0.3.0-alpha.0
+
+- Button Group reveal/text-swap, roving focus and reachable disabled actions passed.
+- Dropdown stretch/morph, centered Popover placement, Menu grow, checkbox/radio models, nested keyboard navigation and hierarchy close passed.
+- Search droplets, ranking/accent folding, completion, Chinese IME, stale-request abort, error recovery and pending unmount passed.
+- No-WebGL2/no-Popover-API/reduced-motion fallbacks and 390px mobile interactions passed.
+- Real tarball consumer checks passed with Vue 3.5.0 and 3.5.26: type checks, production bundle and SSR, including no remote search work on the server.
+- Chromium 158 and Playwright WebKit 26.0 basic overlay/search interaction and glass drawing passed. This is not physical iOS Safari certification; see COMPATIBILITY.md.
+- Existing upstream shaders/controllers remain protected; original Search timing, optics, rank, fold and height driver are now checked too.
+- The public-site build/workflow is prepared for manual deployment. No public deployment, repository visibility change or social posting was performed.
+
+## 0.2.0-alpha.0 validation
 
 Validated locally against the production playground and a separate consumer installing the actual tarball.
 

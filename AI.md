@@ -4,7 +4,7 @@
 
 目前尚未发布 npm。先在本仓库运行 `pnpm pack --pack-destination artifacts`，再在用户项目中用本地 tgz 安装。导入 `vetra-ui` 和 **`vetra-ui/style.css`**。不需要 Tailwind。
 
-已实现：GlassButton、GlassActionButton、GlassTabs、GlassCard、GlassBadge、GlassSlideToConfirm、GlassSlider、GlassSwitch、GlassCheckbox、GlassSelect；构建块 GlassLayer、GlassLens、文本版 GlassSwap；函数 sweepPage、sweepFrom、setGlassTempo、lightGlass、followGlass。
+已实现：GlassButton、GlassActionButton、GlassTabs、GlassCard、GlassBadge、GlassSlideToConfirm、GlassSlider、GlassSwitch、GlassCheckbox、GlassSelect、GlassButtonGroup、GlassDropdownMenu、GlassPopover、GlassMenu、GlassSearch；构建块 GlassLayer、GlassLens、文本版 GlassSwap、GlassReveal；函数 sweepPage、sweepFrom、setGlassTempo、lightGlass、followGlass。
 
 GlassButton 使用默认插槽。GlassActionButton 使用字符串 `label` 属性以及 `action` 函数属性，异步动作返回 Promise，成功/失败标签用 `success-label` / `error-label`。GlassTabs 使用 `v-model`、`options` 和必须提供的 `label`。
 
@@ -21,3 +21,11 @@ GlassSlider 的 v-model 是数字，GlassSwitch / GlassCheckbox 是布尔值，G
 GlassSlideToConfirm 使用字符串 label 和 confirm 函数属性；confirm 返回 Promise。不要用 @confirm 替代异步函数。使用 pending-label / success-label / error-label 定制状态，reset-after 自动恢复，组件实例 reset() 手动恢复。
 
 Slider、Switch、Checkbox 必须使用原 controls 独立 renderer；不要改成 engine.ts 的通用表面。现有两类引擎都各自共享上下文，不能每个组件创建新上下文。
+
+Button Group 使用 GlassButtonGroupItem 子项，不要在组里放另一个 GlassButton。给图标子项 reveal="说明" 可展开词语。Separator / Text 是辅助组件。
+
+Dropdown/Menu 使用 items: GlassMenuEntry[]，id 唯一。Menu 的勾选和单选分别用 v-model:checked (string[]) 与 v-model:radio-values (Record<string,string>)。submenu 的 children 放下一层。trigger 插槽只是触发按钮的内容，不放另一个 button。Popover 的默认插槽提供 close()，用它关闭。
+
+Search 使用 v-model 字符串、v-model:layer string|null、layers 数组；每层可以提供 items 或 search(query, signal)。远端请求要响应 AbortSignal。action(item,layer) 返回 Promise；不要只监听 select 而丢掉异步工作。
+
+兼容性以 COMPATIBILITY.md 为准：Vue 3.5+，不是 Vue 2/小程序库。Nuxt、App 内置浏览器和真实 iOS 设备尚待项目级验证。不要虚构已上线的演示地址或公共 npm 发布。
