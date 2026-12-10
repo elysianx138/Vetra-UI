@@ -23,7 +23,7 @@ Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留
 - Select 当前选项标签为字符串，提供 option 插槽；尚未迁移原版任意节点标签接口。原生 Popover 不可用时退回 fixed 定位，所有原版极端布局与嵌套顶层场景仍需单独对照。
 - 新 controls 的主题、尺寸、颜色与主要光学参数已接入；Slider 图标改为 Vue 插槽。
 
-- Button Group 复用原 Layer，保留原版尺寸、共享运动、Reveal 时序与 followGlass；Vue Toolbar 行为独立实现。嵌套外层使用 separate，不自动推断；asChild 与整组作为菜单触发面的高级组合尚未迁移。
+- Button Group 复用原 Layer，保留原版尺寸、共享运动、Reveal 时序与 followGlass；Vue Toolbar 行为独立实现。嵌套外层现在自动识别为仅排布的工具栏；也可显式使用 separate。菜单的 control 插槽内可放 GlassButtonGroup，用 popup-trigger 标记开关项，整组首个 canvas 直接交给原版 popup 控制器，不叠加第二块 Layer。通用 asChild 仍未迁移。
 - Dropdown / Popover / Menu 分别使用原 createMorph 的 stretch / morph / grow，控制器与常量保持原样；Vue 层负责定位、原生 Popover、生命周期与键盘。菜单接口采用 items 数据结构，Popover 采用内容插槽；并非原版 React compound API 逐字翻译。
 - Menu 已接入勾选、单选、分隔、标签和子菜单；复杂 RTL、动态嵌套布局与辅助技术仍需扩大验证。
 - Search 的排名、折叠、光学参数和高度弹簧驱动保持原版逻辑；查询与 layer 使用 v-model，图标使用字符串或 Vue 插槽。只保留远端 Promise 的活跃结果，IME 和 stale 请求已验证。普通文本自动 Swap 已接入 Button Group；任意 VNode 替换仍不是完整原版分支。
@@ -37,6 +37,12 @@ Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留
 | Accordion | 原版 pill / tiles 尺寸弹簧，在 engine.drive 同帧运行 |
 | Toast | 原版堆栈、拖动、展开、页面 Gather |
 | Date Reel | 原版滚轮、拖动、甩动、吸附、Date / Time 输入 |
+
+## 原版演示恢复
+
+上一轮展示使用了自定义的相似场景，不能作为原版效果迁移完成的依据。现在 playground/ThirdComponents.vue 对照原仓库的实际 demo 恢复：Message 工具栏、split 与尺寸、地图竖排组、Dropdown 原位 morph / stretch / group、Remind me Popover、圆形 Menu / options / 四方向、Search 的原版数据与延时结果。网格使用原版 13 列、40px 单元和逐格透明度；图标使用相同 Hugeicons Free 路径，通过原生 Vue SVG 绘制。
+
+这些是 Vue 适配后的原版演示，仍需区分“还原场景与使用原版控制器”和“所有场景逐帧视觉一致”。字体、宿主页面、性能和输入行为也会影响结果；当前没有全场景像素一致结论。
 
 ## 后续验收
 

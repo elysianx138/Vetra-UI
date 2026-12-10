@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — restore upstream demonstrations
+
+Restore the upstream Button Group, Dropdown, Popover, Menu and Search demo scenes and variants instead of presenting custom repeated layouts as migration evidence. Add automatic nested-group spacing and whole-group popup anchoring through the control slot / popup-trigger item. Keep the original morph controller unchanged. Restore return-label spelling for custom morph triggers, faded menu separators and Search closing-row icon slots. Restore the upstream 176px menu minimum used by the reference scenes and the 224px View variant.
+
 ## 0.3.0-alpha.0
 
 Migrate Button Group, Dropdown Menu, Popover, Menu and Search. Reuse original shared glass and popup controllers, port Reveal/text swaps and the original search ranking/optics/height driver. Add native Vue keyboard and nested-menu models, abortable search, IME and async action validation. Verify Vue 3.5.0/3.5.26 tarball consumers and Chromium/WebKit interactions. Prepare English README, compatibility/launch guides and an undispatched public-site workflow.

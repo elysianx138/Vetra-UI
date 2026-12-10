@@ -50,6 +50,7 @@
     "test:site": "node tests/site.mjs"
   },
   "devDependencies": {
+    "@hugeicons/core-free-icons": "4.4.0",
     "@vitejs/plugin-vue": "6.0.2",
     "@vue/server-renderer": "3.5.26",
     "playwright": "1.57.0",

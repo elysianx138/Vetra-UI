@@ -83,7 +83,7 @@ async function publish() {
 | `GlassCheckbox` | 原 controls 玻璃盖帽、勾线绘制与按压；布尔 `v-model`、`label`、`description`、`shape`、`size`、`color`、`theme`、`name`、`required`、`disabled`、`swell` |
 | `GlassSelect` | 原版触发器与列表之间的伸展、细颈分离与回融；字符串或 null `v-model`、`label`、`options`、`placeholder`、`name`、`required`、`disabled`、`tempo`；原生 Popover 顶层与键盘 / 输入首字母查找 / 禁用项跳过，`option` 插槽 |
 | `GlassButtonGroup` | 原版共享玻璃、Toolbar 漫游焦点、文字替换；`label`、`size`、`orientation`、`material`、`tint`、`disabled`、`loop`、`tempo`；`GlassButtonGroupItem`、`Separator`、`Text`，Item 的 `reveal` 保留原版词语展开与触屏停留 |
-| `GlassDropdownMenu` | 原版 stretch 及 `over="center" / "edge"` morph；`label`、`items`、`v-model:open`、`from`、`tempo`、`side`、`align`、`width`、`disabled`；`@select`、`@action-error`、`trigger` / `item` 内容插槽 |
+| `GlassDropdownMenu` | 原版 stretch 及 `over="center" / "edge"` morph；`label`、`items`、`v-model:open`、`from`、`tempo`、`side`、`align`、`width`、`disabled`；`@select`、`@action-error`、`trigger` / `item` 内容插槽；`control` 插槽可接入整组玻璃 |
 | `GlassPopover` | 原版原位变形与标签归位；`label`、`title`、`description`、`v-model:open`、`over`、`from`、`side`、`align`、`width`；默认插槽提供 `{ close, open }`，触发器内容插槽为 `trigger` |
 | `GlassMenu` | 原版 grow 轮廓生长；`items` 支持 action / checkbox / radio / separator / label / submenu；`v-model:checked` 是选中 id 数组，`v-model:radio-values` 是 group → value 对象；支持键盘子菜单、关闭层级与方向定位 |
 | `GlassSearch` | 原版液滴链、磨砂、排名、补全及结果高度弹簧；字符串 `v-model`、`v-model:layer`、`layers`、`label`、`placeholder`、`action`、`layersAfter`、`arrive`、`limit`、`material`、`tint`、`blur`、`optics`、`tempo`、`disabled`；支持 IME、AbortSignal、远端取消、异步失败保留查询，`icon` / `layer-icon` / `empty` 插槽 |
@@ -165,7 +165,21 @@ const layers = [{ value: 'local', label: '本地', icon: '◈', items: [{ value:
 
 远端 Search layer 提供 `search(query, signal)`，查询变化和卸载会 abort 旧请求。`action(item, layer)` 返回真实异步工作；失败保留查询并发出 `error`，成功后清空未被用户再次修改的文本。`search-error` 报告 provider 错误。`icon` / `layer-icon` 插槽可放 Vue 图标；数据中的 icon 使用字符串。
 
-嵌套 Button Group 时，外层显式设置 `separate`，内层各有自己的玻璃。现阶段不包含原版 `asChild` 或整组成为菜单触发面的组合，见迁移清单。
+嵌套 Button Group 时，外层自动只排布间距，内层各有自己的玻璃；也可显式设置 `separate`。让整组玻璃成为菜单的触发面：
+
+```vue
+<GlassDropdownMenu label="更多操作" :items="items" over="center">
+  <template #control>
+    <GlassButtonGroup>
+      <GlassButtonGroupItem @click="publish">发布</GlassButtonGroupItem>
+      <GlassButtonGroupSeparator />
+      <GlassButtonGroupItem popup-trigger label="更多操作">⌄</GlassButtonGroupItem>
+    </GlassButtonGroup>
+  </template>
+</GlassDropdownMenu>
+```
+
+菜单从整组的玻璃展开；`popup-trigger` 项负责开关、键盘与焦点返回。通用 `asChild` 仍待迁移，见迁移清单。
 
 ## 兼容与宣传入口
 

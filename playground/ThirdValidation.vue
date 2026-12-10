@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import{ref,computed}from'vue'
 import{GlassButtonGroup,GlassButtonGroupItem,GlassButtonGroupSeparator,GlassDropdownMenu,GlassPopover,GlassMenu,GlassSearch,type GlassMenuEntry,type GlassSearchLayer}from'../src'
+const groupedDisabled=ref(false)
 const mounted=ref(true),chosen=ref(''),checked=ref<string[]>([]),radios=ref<Record<string,string>>({view:'grid'}),query=ref(''),layer=ref<string|null>(null),actions=ref(0),errors=ref(0),fail=ref(false)
 const items:GlassMenuEntry[]=[{id:'copy',label:'Copy'},{id:'disabled',label:'Unavailable',disabled:true},{id:'separator',type:'separator'},{id:'delete',label:'Delete',destructive:true}]
 const menu:GlassMenuEntry[]=[{id:'guides',label:'Guides',type:'checkbox'},{id:'grid',label:'Grid',type:'radio',group:'view',value:'grid'},{id:'list',label:'List',type:'radio',group:'view',value:'list'},{id:'export',label:'Export',type:'submenu',children:[{id:'png',label:'PNG'},{id:'svg',label:'SVG'}]}]
@@ -10,6 +11,7 @@ async function action(item:{label:string}){actions.value++;await new Promise(res
 </script>
 <template><main style="max-width:760px;margin:30px auto;padding:20px;font-family:system-ui"><button type="button" @click="mounted=!mounted">Toggle mount</button><label><input v-model="fail" type="checkbox">Fail action</label><output data-third-state>{{state}}</output><div v-if="mounted" style="display:flex;flex-direction:column;align-items:flex-start;gap:42px;margin-top:25px">
 <GlassButtonGroup label="Toolbar"><GlassButtonGroupItem label="Back" reveal="Back">←</GlassButtonGroupItem><GlassButtonGroupItem disabled @click="chosen='bad'">Disabled</GlassButtonGroupItem><GlassButtonGroupSeparator/><GlassButtonGroupItem @click="chosen='saved'">{{chosen==='saved'?'Saved':'Save'}}</GlassButtonGroupItem></GlassButtonGroup>
+<button type="button" @click="groupedDisabled=!groupedDisabled">Toggle grouped disabled</button><GlassDropdownMenu :disabled="groupedDisabled" label="Grouped actions" :items="items" over="center"><template #control><GlassButtonGroup><GlassButtonGroupItem>Publish</GlassButtonGroupItem><GlassButtonGroupSeparator/><GlassButtonGroupItem popup-trigger label="Grouped actions">⌄</GlassButtonGroupItem></GlassButtonGroup></template></GlassDropdownMenu>
 <GlassDropdownMenu label="Actions" :items="items" @select="chosen=$event.id"/>
 <GlassDropdownMenu label="Morph actions" :items="items" over="center"/>
 <GlassPopover label="Reminder" title="Reminder settings" description="Choose when"><template #default="{close}"><button data-glass-pick="" class="vetra-popover-action" @click="chosen='tomorrow';close()">Tomorrow</button><button data-glass-pick="" class="vetra-popover-action" @click="close()">Cancel</button></template></GlassPopover>

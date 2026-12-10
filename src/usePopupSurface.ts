@@ -20,8 +20,8 @@ export function usePopupSurface(
   const contains=(event:Event)=>event.composedPath().some(node=>node===trigger.value||node===panel.value||(node instanceof HTMLElement&&node.dataset.vetraPopupOwner===id))
   function position(){
     if(!open.value&&!closing.value)return
-    const el=trigger.value,box=panel.value;if(!el||!box)return
-    const opt=options(),a=el.getBoundingClientRect(),width=Math.min(opt.width??224,innerWidth-24)
+    const el=anchor.value?.parentElement??trigger.value,box=panel.value;if(!el||!box)return
+    const opt=options(),a=el.getBoundingClientRect(),width=Math.min(opt.width??176,innerWidth-24)
     if(box.style.width!==`${width}px`)box.style.width=`${width}px`
     // Absolute glass canvases extend beyond the panel; their scroll overflow is not its layout height.
     const height=Math.min(box.offsetHeight,innerHeight-24),offset=opt.sideOffset??(opt.opening==='stretch'?12:8)
@@ -53,7 +53,7 @@ export function usePopupSurface(
     unfollow?.();let still=0,last=''
     unfollow=getGlassEngine()?.drive(dt=>{
       if(!open.value&&!closing.value)return false
-      const rect=trigger.value?.getBoundingClientRect(),key=rect?`${rect.left.toFixed(2)}:${rect.top.toFixed(2)}:${rect.width.toFixed(2)}:${rect.height.toFixed(2)}`:''
+      const rect=(anchor.value?.parentElement??trigger.value)?.getBoundingClientRect(),key=rect?`${rect.left.toFixed(2)}:${rect.top.toFixed(2)}:${rect.width.toFixed(2)}:${rect.height.toFixed(2)}`:''
       still=last===key?still+dt:0;last=key;position();return still<.25
     })
   }
@@ -93,7 +93,7 @@ export function usePopupSurface(
     const opt=options();popup=createMorph(false,opt.opening,opt.from??'top');popup.setTempo(opt.tempo)
     if(anchor.value)untrigger=popup.setTrigger(anchor.value)
     hydrated.value=true;await nextTick();if(!alive)return
-    observer=new ResizeObserver(position);if(trigger.value)observer.observe(trigger.value);if(panel.value)observer.observe(panel.value)
+    observer=new ResizeObserver(position);if(anchor.value?.parentElement)observer.observe(anchor.value.parentElement);if(panel.value)observer.observe(panel.value)
     document.addEventListener('pointerdown',outside,true);document.addEventListener('focusin',outside,true)
     window.addEventListener('resize',position);window.addEventListener('scroll',position,true)
   })

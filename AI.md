@@ -24,7 +24,7 @@ Slider、Switch、Checkbox 必须使用原 controls 独立 renderer；不要改�
 
 Button Group 使用 GlassButtonGroupItem 子项，不要在组里放另一个 GlassButton。给图标子项 reveal="说明" 可展开词语。Separator / Text 是辅助组件。
 
-Dropdown/Menu 使用 items: GlassMenuEntry[]，id 唯一。Menu 的勾选和单选分别用 v-model:checked (string[]) 与 v-model:radio-values (Record<string,string>)。submenu 的 children 放下一层。trigger 插槽只是触发按钮的内容，不放另一个 button。Popover 的默认插槽提供 close()，用它关闭。
+Dropdown/Menu 使用 items: GlassMenuEntry[]，id 唯一。Menu 的勾选和单选分别用 v-model:checked (string[]) 与 v-model:radio-values (Record<string,string>)。submenu 的 children 放下一层。trigger 插槽只是触发按钮的内容，不放另一个 button。要让整组玻璃展开为菜单，在 control 插槽内放一个 GlassButtonGroup，并在开关项 GlassButtonGroupItem 上加 popup-trigger；不要额外添加 GlassButton 或 GlassLayer。外层嵌套工具组会自动只保留间距。Popover 的默认插槽提供 close()，用它关闭。
 
 Search 使用 v-model 字符串、v-model:layer string|null、layers 数组；每层可以提供 items 或 search(query, signal)。远端请求要响应 AbortSignal。action(item,layer) 返回 Promise；不要只监听 select 而丢掉异步工作。
 

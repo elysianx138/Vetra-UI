@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import {ref,watch,onMounted,nextTick} from 'vue'
+import {ref,watch,onMounted,nextTick,provide,computed} from 'vue'
+import {popupKey} from '../popupContext'
 import {usePopupSurface,type PopupOptions} from '../usePopupSurface'
-import GlassPopupText from './GlassPopupText.vue'
-const props=withDefaults(defineProps<PopupOptions&{label:string;kind?:'menu'|'dialog';description?:string}>(),{kind:'menu'})
+import GlassPopupLabel from '../GlassPopupLabel'
+const props=withDefaults(defineProps<PopupOptions&{label:string;kind?:'menu'|'dialog';description?:string;triggerClass?:string}>(),{kind:'menu'})
 const model=defineModel<boolean>('open',{default:false})
 const emit=defineEmits<{opened:[];closed:[]}>()
-const trigger=ref<HTMLButtonElement>(),anchor=ref<HTMLCanvasElement>(),panel=ref<HTMLDivElement>(),surface=ref<HTMLCanvasElement>(),hold=ref<HTMLElement>(),shadow=ref<HTMLElement>()
+const trigger=ref<HTMLElement>(),anchor=ref<HTMLCanvasElement>(),panel=ref<HTMLDivElement>(),surface=ref<HTMLCanvasElement>(),hold=ref<HTMLElement>(),shadow=ref<HTMLElement>()
 const state=usePopupSurface(trigger,anchor,panel,surface,hold,shadow,()=>props,opened=>{model.value=opened;if(!opened)emit('closed')})
 const {id,hydrated,open,closing,side}=state
 function focus(last=false){
@@ -25,15 +26,16 @@ function keydown(event:KeyboardEvent){
   }
 }
 watch(model,value=>{if(!hydrated.value)return;if(value&&!open.value)void show();else if(!value&&open.value)void state.close()})
+provide(popupKey,{anchor,trigger,open,disabled:computed(()=>!!props.disabled),id,label:props.label,kind:props.kind,toggle,keydown})
 onMounted(()=>{if(model.value)void nextTick(()=>show())})
 defineExpose({show,close:state.close,toggle,trigger})
 </script>
 <template>
   <span class="vetra-popup-root">
-    <button ref="trigger" type="button" class="vetra-popup-trigger vetra-clear" data-glass-host="" :aria-label="label" :aria-haspopup="kind" :aria-expanded="open" :aria-controls="`${id}-panel`" :disabled="disabled" @click="toggle" @keydown="keydown">
+    <slot name="control"><button ref="trigger" type="button" class="vetra-popup-trigger vetra-clear" :class="triggerClass" data-glass-host="" :aria-label="label" :aria-haspopup="kind" :aria-expanded="open" :aria-controls="`${id}-panel`" :disabled="disabled" @click="toggle" @keydown="keydown">
       <canvas ref="anchor" aria-hidden="true" class="vetra-popup-canvas"/>
-      <span class="vetra-popup-trigger-content"><slot name="trigger"><GlassPopupText v-if="opening==='morph'" :value="label"/><template v-else>{{label}}</template></slot></span>
-    </button>
+      <span class="vetra-popup-trigger-content"><GlassPopupLabel v-if="opening==='morph'"><slot name="trigger">{{label}}</slot></GlassPopupLabel><slot v-else name="trigger">{{label}}</slot></span>
+    </button></slot>
     <Teleport v-if="hydrated" to="body"><div :id="`${id}-panel`" ref="panel" popover="manual" :role="kind==='dialog'?'dialog':undefined" :aria-label="label" :aria-describedby="description?`${id}-description`:undefined" :aria-hidden="closing||undefined" :inert="closing||undefined" tabindex="-1" data-glass-popup="" data-glass-skip="" :data-vetra-popup-owner="id" :data-open="open?'':undefined" :data-ending-style="closing?'':undefined" :data-side="side" class="vetra-popup-panel" :class="`vetra-popup-${kind}`" @keydown="keydown">
       <canvas ref="surface" aria-hidden="true" class="vetra-popup-canvas"/><span ref="hold" aria-hidden="true" data-glass-hold=""/><span ref="shadow" aria-hidden="true" data-glass-card-shadow=""/>
       <p v-if="description" :id="`${id}-description`" class="vetra-sr-only">{{description}}</p>

@@ -1,5 +1,11 @@
 # Validation
 
+## Unreleased — upstream demo correction
+
+The previous custom showcase was not a visual parity check. The current gallery follows the upstream demo source layouts/data/icons and separates morph, stretch and grow examples. Added browser coverage for whole-group popup ownership, a single shared canvas, group-centered positioning, keyboard opening, disabled-trigger behavior and focus restoration. Local library/showcase builds, source/SSR checks, browser regressions and the repository-subpath site check passed. A real tarball consumer also passed types, bundle and SSR checks. Restored source menu dimensions and the neutral grid background after comparison with the upstream local docs page.
+
+This is not a complete pixel or frame-by-frame parity certification. Existing source integrity tests protect inherited renderer/motion code; they do not establish end-to-end visual parity.
+
 ## 0.3.0-alpha.0
 
 - Button Group reveal/text-swap, roving focus and reachable disabled actions passed.

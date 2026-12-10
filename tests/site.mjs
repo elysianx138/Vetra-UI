@@ -13,7 +13,7 @@ try{
  assert.equal(await page.locator('pre,code').count(),0)
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  assert.equal(await page.getByRole('link',{name:'使用说明',exact:true}).count(),1)
- await page.getByRole('button',{name:'管理作品',exact:true}).click();await page.getByRole('menuitem',{name:'复制一份'}).click()
+ await page.getByRole('button',{name:'Options',exact:true}).click();await page.getByRole('menuitem',{name:'Duplicate',exact:true}).click()
  assert.deepEqual(errors,[]);assert.deepEqual(badAssets,[])
  await mkdir('artifacts',{recursive:true});await writeFile('artifacts/site-check.json',JSON.stringify({passed:true,url:base,checks:['Public site excludes integration fixtures','Relative assets load under repository subpath','Basic share metadata exists','No inline code snippets','390px layout and dropdown interaction','Usage and GitHub entry links'],errors,badAssets},null,2))
  console.log('PASS public-only build: repository subpath, assets, metadata, mobile layout and usage entry; not deployed')

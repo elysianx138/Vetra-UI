@@ -21,7 +21,7 @@ async function showSub(item:GlassMenuEntry,focus=false){
   clearTimeout(hoverTimer);sub.value=item.id;await nextTick();if(!alive||sub.value!==item.id)return
   const pane=subRefs.get(item.id),row=rowRefs.get(item.id);if(!pane||!row)return
   if(typeof pane.showPopover==='function'){if(!pane.matches(':popover-open'))pane.showPopover()}else pane.style.display='block'
-  const rect=row.getBoundingClientRect(),w=Math.min(224,innerWidth-24)
+  const rect=row.getBoundingClientRect(),w=Math.min(176,innerWidth-24)
   pane.style.width=`${w}px`;pane.style.maxHeight=`${innerHeight-24}px`
   const height=Math.min(pane.offsetHeight,innerHeight-24)
   pane.style.left=`${Math.max(12,rect.right+14+w<=innerWidth-12?rect.right+14:rect.left-w-14)}px`;pane.style.top=`${Math.max(12,Math.min(innerHeight-height-12,rect.top-6))}px`

@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import {ref,computed,inject,provide,onMounted} from 'vue'
+import {ref,computed,inject,provide,onMounted,useSlots,getCurrentInstance,Fragment} from 'vue'
 import GlassLayer from './GlassLayer.vue'
 import {buttonGroupKey} from '../buttonGroupContext'
+import {popupKey} from '../popupContext'
 import type {GlassMaterial} from '../core/layer'
 import type {GlassTempo} from '../core/engine'
 const props=withDefaults(defineProps<{label?:string;orientation?:'horizontal'|'vertical';size?:'sm'|'md'|'lg';material?:GlassMaterial;tint?:number;disabled?:boolean;loop?:boolean;tempo?:GlassTempo;separate?:boolean}>(),{orientation:'horizontal',size:'md',material:'tinted',loop:true,separate:false})
+const popup=inject(popupKey,undefined),slots=useSlots(),self=getCurrentInstance()!.type
+function separate(){const nested=(nodes:ReturnType<NonNullable<typeof slots.default>>):boolean=>nodes.some(node=>node.type===self||(node.type===Fragment&&Array.isArray(node.children)&&nested(node.children as typeof nodes)));return props.separate||nested(slots.default?.()??[])}
 const parent=inject(buttonGroupKey,undefined),root=ref<HTMLElement>()
 const disabled=computed(()=>props.disabled||parent?.disabled.value||false),vertical=computed(()=>props.orientation==='vertical'),size=computed(()=>props.size)
 provide(buttonGroupKey,{size,vertical,disabled,root:parent?.root??root})
@@ -19,4 +22,4 @@ function keydown(event:KeyboardEvent){
 }
 onMounted(()=>{if(!parent){const list=buttons();list.forEach((el,i)=>el.tabIndex=i===0?0:-1)}})
 </script>
-<template><div ref="root" :role="parent?'group':'toolbar'" :aria-label="label" :aria-orientation="orientation" :aria-disabled="disabled||undefined" :data-glass-host="separate?undefined:''" :data-glass-tempo="tempo" class="vetra-button-group" :class="[`vetra-group-${size}`,`vetra-${material}`,{'vetra-group-vertical':vertical,'vetra-group-separate':separate}]" @keydown="keydown" @focusin="focus"><GlassLayer v-if="!separate" :material="material" :tint="tint" :optics="vertical?{shadowOffset:.35,shadowSoftness:.35}:undefined"/><slot/></div></template>
+<template><div ref="root" :role="parent?'group':'toolbar'" :aria-label="label" :aria-orientation="orientation" :aria-disabled="disabled||undefined" :data-glass-host="separate()?undefined:''" :data-glass-fill="popup&&material==='tinted'&&!separate()?'':undefined" :data-glass-tempo="tempo" class="vetra-button-group" :class="[`vetra-group-${size}`,`vetra-${material}`,{'vetra-group-vertical':vertical,'vetra-group-separate':separate()}]" @keydown="keydown" @focusin="focus"><canvas v-if="!separate()&&popup" :ref="el=>{popup!.anchor.value=el as HTMLCanvasElement}" aria-hidden="true" class="vetra-popup-canvas"/><GlassLayer v-else-if="!separate()" :material="material" :tint="tint" :optics="vertical?{shadowOffset:.35,shadowSoftness:.35}:undefined"/><slot/></div></template>
