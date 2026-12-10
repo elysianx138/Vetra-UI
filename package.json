@@ -1,0 +1,52 @@
+{
+  "name": "vetra-ui",
+  "version": "0.1.0-alpha.0",
+  "description": "Native Vue liquid glass components, based on the original Liquid Glass renderer and motion",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.8.1",
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "AI.md",
+    "UPSTREAM.json",
+    "MIGRATION.md"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "scripts": {
+    "dev": "vite --config playground/vite.config.ts --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build && vue-tsc -p tsconfig.build.json",
+    "build:playground": "vue-tsc --noEmit -p playground/tsconfig.json && vite build --config playground/vite.config.ts",
+    "test": "node tests/source-integrity.mjs && node tests/ssr.mjs",
+    "prepack": "pnpm build",
+    "test:browser": "node tests/browser.mjs",
+    "test:package": "node tests/package.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.2",
+    "@vue/server-renderer": "3.5.26",
+    "playwright": "1.57.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.1",
+    "vue": "3.5.26",
+    "vue-tsc": "3.1.8"
+  }
+}

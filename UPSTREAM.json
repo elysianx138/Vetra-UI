@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/bilalgursen/liquid-glass",
+  "localReferenceCommit": "476bd84cf60d344ce76c76625bfde2ece43bfe4b",
+  "license": "MIT",
+  "copyright": "2026 Bilal Abdullah G\u00fcr\u015fen",
+  "unchanged": {
+    "engine.ts": "039cdf773335016243c7db7e60faf7038e555878bd8b6f34295e9a280acbd680",
+    "dom-snapshot.ts": "d3fe73c2918e1adb3c1534a4ee41dd87cdb115304508fa139957e359b3613629",
+    "glass-gather.ts": "18722cc2424e2d4c1cdb2a41b38b355a67a61d70ce9b85dcfad4759c47bf236e",
+    "glass-sweep.ts": "863bb1c22b9f32f2a6d2ea33f63f380a98a7bfd547815960fc64948c58ddad1d",
+    "glass-wave-model.ts": "0ec20c8d04d18912d7ed7081582a462dbfe6c06d04b9bbcfb900cd594637acce",
+    "glass-wave-renderer.ts": "630e15a89e3035214bda24337e9b6ec63de6df1d2281febf82209c1935c6b70c"
+  },
+  "adapted": {
+    "layer.ts": {
+      "source": "glass-layer.tsx",
+      "effectBodySha256": "f8c4e330ea86e9124c569b80767957179c1b0c6e0ba1d5b472280980d653fd63",
+      "normalization": "none"
+    },
+    "lens.ts": {
+      "source": "glass-lens.tsx",
+      "effectBodySha256": "b3aa832f68750467d7bc0e0bf441fa9d0b664eb56251be93d9104a967c7c7463",
+      "normalization": "none"
+    },
+    "badge.ts": {
+      "source": "glass-badge.tsx",
+      "effectBodySha256": "ddd967a528eba2bf48eefb09555b4455c2d63ea0279f8b8a503eeab7b29da72e",
+      "normalization": "children renamed to text"
+    }
+  }
+}

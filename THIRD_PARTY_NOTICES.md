@@ -1,0 +1,19 @@
+# Third-party notices
+
+Vetra UI is a native Vue adaptation based on Liquid Glass, not an official Vue distribution by the upstream author.
+
+## Liquid Glass
+
+- Source: https://github.com/bilalgursen/liquid-glass
+- Copyright (c) 2026 Bilal Abdullah Gürşen
+- License: MIT, reproduced in LICENSE.
+- The renderer, DOM snapshot, gather, sweep and wave sources are retained verbatim. Layer, lens and badge effect bodies are adapted into framework-independent mount functions and Vue lifecycles. Component layout, material constants and choreography are derived from the original components.
+- UPSTREAM.json records the local reference commit and normalized SHA-256 checksums.
+
+## Embedded effect attributions
+
+The original source files retain their detailed attribution and license notices, including glimm page effects by Noman Ijaz (MIT), Distortion Waves by Jakub Antalik (MIT), and Glisse-derived optical references. See src/core/glass-gather.ts, glass-sweep.ts, glass-wave-model.ts and glass-wave-renderer.ts for the original notices. These notices must be preserved when redistributing the code.
+
+## Vetra UI additions
+
+Vue lifecycle adapters, Vue component integration, packaging, playground and validation are distributed under the MIT terms in LICENSE. Original authorship of inherited shader and motion code is not claimed by Vetra UI.

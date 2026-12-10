@@ -1,0 +1,56 @@
+
+[data-glass-tempo=quick]{--glass-swap-time:.25s;--glass-swap-ease:cubic-bezier(0.23,1,0.32,1);--glass-letter-time:.25s;--glass-letter-ease:cubic-bezier(0.23,1,0.32,1)}
+[data-glass-tempo=default]{--glass-swap-time:.38s;--glass-swap-ease:cubic-bezier(.2,.8,.2,1);--glass-letter-time:.4s;--glass-letter-ease:ease-out}
+/* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
+@layer components{:where([data-glass-host]){position:relative;isolation:isolate}}
+/* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
+/* No grey flash on a tap: the glass answers the press itself. */
+[data-glass-host],[data-glass-anchor]{-webkit-tap-highlight-color:transparent}
+[data-glass-host][data-glass-ready]{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@keyframes glass-marquee{to{transform:translateX(-50%)}}
+[data-glass-marquee]{animation:glass-marquee var(--glass-marquee-duration,5s) linear infinite}
+/* Swapped labels and icons rise from a soft blur; a check draws itself in. */
+@keyframes glass-in{from{opacity:0;filter:blur(3px);transform:translateY(4px)}}
+[data-glass-in]{animation:glass-in var(--glass-swap-time,.38s) var(--glass-swap-ease,cubic-bezier(.2,.8,.2,1)) both}
+/* What a button says changes letter by letter, each letter out of a blur and the dark (GlassSwap). */
+@keyframes glass-letter{from{opacity:0;filter:blur(10px) brightness(0)}}
+[data-glass-letter]{animation:glass-letter var(--glass-letter-time,.4s) var(--glass-letter-ease,ease-out) both;animation-delay:calc(var(--glass-c,0) * .01s)}
+@keyframes glass-draw{from{stroke-dashoffset:25}}
+[data-glass-draw]{stroke-dasharray:25;animation:glass-draw .42s cubic-bezier(.65,0,.35,1) .12s both}
+@keyframes glass-spin{to{transform:rotate(1turn)}}
+[data-glass-spin]{animation:glass-spin .8s linear infinite}
+[data-glass-ready] [data-glass-fallback]{visibility:hidden}
+/* A hidden fallback stops moving too. Its marquee ran on unseen, on the main thread, and made the browser work out the page's layers again on every frame of anything else on the page. */
+[data-glass-ready] [data-glass-fallback] [data-glass-marquee]{animation:none}
+/* Reduced motion keeps what is not movement: a swap fades, a spinner breathes instead of turning. */
+@keyframes glass-fade{from{opacity:0}}
+@keyframes glass-breathe{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){[data-glass-marquee],[data-glass-draw]{animation:none}[data-glass-in],[data-glass-letter]{animation:glass-fade .15s ease-out both}[data-glass-spin]{animation:glass-breathe 1.6s ease-in-out infinite}}
+
+.vetra-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vetra-button{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;border:1px solid transparent;border-radius:9999px;font-family:inherit;font-weight:600;white-space:nowrap;user-select:none;cursor:pointer;outline:none;box-sizing:border-box}
+.vetra-button:focus-visible,.vetra-tabs button:focus-visible{outline:2px solid #3291ff;outline-offset:2px}
+.vetra-button:disabled{opacity:.4;cursor:not-allowed}
+.vetra-clear{border-color:rgb(0 0 0/.1);background:rgb(255 255 255/.6);color:#171717;box-shadow:0 1px 3px #0000001a;backdrop-filter:blur(12px)}
+.vetra-tinted{background:#3291ff;color:#fff}
+[data-glass-tone=dark].vetra-clear{color:white}[data-glass-tone=light].vetra-clear{color:#171717}
+.vetra-sm{height:32px;padding:0 16px;gap:6px;font-size:13px}.vetra-md{height:40px;padding:0 20px;gap:8px;font-size:14px}.vetra-lg{height:48px;padding:0 24px;gap:8px;font-size:15px}.vetra-xl{height:64px;padding:0 32px;gap:10px;font-size:18px}
+.vetra-button svg{width:16px;height:16px;flex-shrink:0}.vetra-sm svg{width:14px;height:14px}.vetra-lg svg{width:18px;height:18px}.vetra-xl svg{width:20px;height:20px}
+.vetra-action{gap:0}.vetra-action[aria-disabled=true]{cursor:default}
+.vetra-action-label{position:relative;box-sizing:content-box;display:inline-flex;overflow:hidden;margin:-16px;padding:16px;transition:width .3s cubic-bezier(.2,.8,.2,1);scale:var(--glass-bend,1);mask-image:linear-gradient(to right,transparent,#000 8px,#000 calc(100% - 8px),transparent),linear-gradient(to bottom,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-composite:intersect}
+.vetra-action-sizer{visibility:hidden;position:absolute}.vetra-action-spacer{flex-shrink:0;transition:width .3s cubic-bezier(.2,.8,.2,1)}
+.vetra-action-drop{position:absolute;right:0;top:0;pointer-events:none;display:flex;align-items:center;justify-content:center;scale:var(--glass-bend,1);transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+.vetra-action-drop>span{display:flex}.vetra-action svg{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vetra-action-divider{pointer-events:none;position:absolute;top:8px;bottom:8px;width:1px;background:currentColor;opacity:.2}
+.vetra-tabs{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:9999px;background:rgb(0 0 0/.05)}
+.vetra-tabs[aria-orientation=vertical]{flex-direction:column;align-items:stretch;border-radius:20px}
+.vetra-tabs button{position:relative;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:0 14px;height:32px;border-radius:9999px;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap;color:#737373;outline:none;cursor:pointer;user-select:none;transition:color .2s}
+.vetra-tabs-sm button{height:28px;padding:0 12px;font-size:12px}.vetra-tabs-lg button{height:40px;padding:0 16px;font-size:14px}
+.vetra-tabs button[aria-checked=true]{color:#171717}.vetra-tabs button:disabled{opacity:.4;cursor:not-allowed}
+.vetra-tabs [data-glass-highlight]{position:absolute;inset:0;border-radius:inherit;background:#fff}
+.vetra-tab-label{position:relative;z-index:20}.vetra-tabs[data-glass-moving] [data-glass-highlight]{opacity:0}
+.vetra-tabs[data-glass-traveling] button[aria-checked=true]{color:#737373}.vetra-tabs[data-glass-moving] button{transition:none}
+.vetra-card{border-radius:28px;box-sizing:border-box}.vetra-card.vetra-clear{border:1px solid transparent;background:rgb(255 255 255/var(--vetra-card-tint,.85));backdrop-filter:blur(var(--vetra-card-blur,3px)) saturate(1.5)}.vetra-card-shadow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-2;box-shadow:0 16.5px 36px rgb(0 0 0/.08),0 26.4px 55.9px rgb(0 0 0/.08)}
+.vetra-badge{display:inline-flex;pointer-events:none;height:22px;width:64px;align-items:center;overflow:visible;border-radius:9999px;background:#3291ff;color:#fff;font:600 12px/1 sans-serif;letter-spacing:-.01em}
+.vetra-badge-fallback{display:block;width:100%;text-align:center}
+@media(prefers-reduced-motion:reduce){.vetra-action-label,.vetra-action-spacer,.vetra-action-drop,.vetra-tabs button{transition:none}}
