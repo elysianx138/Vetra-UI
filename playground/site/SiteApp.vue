@@ -40,11 +40,12 @@ function tabKey(event: KeyboardEvent) {
 }
 function focusContent() { document.getElementById('content')?.focus() }
 function scrollSection(id: string) { document.getElementById(id)?.scrollIntoView() }
+const logoUrl = `${import.meta.env.BASE_URL}favicon.svg`
 const repo = 'https://github.com/elysianx138/Vetra-UI'
 </script>
 <template>
   <a class="skip-link" href="#content" @click.prevent="focusContent()">跳到主要内容</a>
-  <header class="site-header"><a class="brand" href="#/">Vetra<span>UI</span><small>VUE 3</small></a><nav aria-label="主导航"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">组件</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">使用说明</a><a href="#/ai">AI 接入</a><a :href="repo">GitHub</a></nav><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">目录</button></header>
+  <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="主导航"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">组件</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">使用说明</a><a href="#/ai">AI 接入</a><a :href="repo">GitHub</a></nav><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">目录</button></header>
   <div class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown }">
     <aside v-if="route !== '/' || drawer" id="site-directory" class="site-sidebar" :class="{ 'drawer-open': drawer }" aria-label="文档目录">
       <p class="nav-label">开始使用</p><a href="#/guide">安装与第一个组件</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a><a href="#/compatibility">兼容与许可</a>

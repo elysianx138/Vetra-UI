@@ -8,3 +8,5 @@
 .component-live-grid .showcase .component-variants{order:3;padding:0 24px;margin:0;border-top:1px solid var(--line)}
 
 .preview-panel .doc-demo{isolation:isolate}.preview-panel .reference-grid{z-index:-1}
+
+.site-header .brand{display:inline-flex;align-items:center;gap:8px}.site-header .brand-icon{display:block;flex:none;width:24px;height:24px}.site-header .brand .brand-name{font-weight:350;margin:0}.site-header .brand-name strong{font-weight:650}.site-header .brand small{margin-left:10px}

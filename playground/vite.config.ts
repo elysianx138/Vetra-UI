@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   plugins: [vue()],
+  publicDir: fileURLToPath(new URL('../public', import.meta.url)),
   base: process.env.VETRA_BASE_PATH || '/',
   server: { port: 5182, strictPort: true, fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] } },
   build: {
