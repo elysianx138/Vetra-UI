@@ -1,0 +1,38 @@
+export const catalog = [
+  { slug: 'button', name: 'Button', use: 'Press and drag', group: 'Operation', detail: true },
+  { slug: 'action-button', name: 'Action Button', use: 'Asynchronous actions and droplet fusion', group: 'Operation', detail: true },
+  { slug: 'tabs', name: 'Tabs', use: 'Segment selection and lens wandering', group: 'Choices and forms', detail: true },
+  { slug: 'card', name: 'Card / Badge', use: 'Content carrying and mobile text', group: 'show', detail: true },
+  { slug: 'slide-to-confirm', name: 'Slide to Confirm', use: 'Slide to confirm', group: 'Operation', detail: true },
+  { slug: 'slider', name: 'Slider', use: 'continuous numeric value', group: 'Choices and forms', detail: true },
+  { slug: 'switch', name: 'Switch', use: 'switch status', group: 'Choices and forms', detail: true },
+  { slug: 'checkbox', name: 'Checkbox', use: 'Check options', group: 'Choices and forms', detail: true },
+  { slug: 'select', name: 'Select', use: 'Drop-down selection and liquid remelting', group: 'Choices and forms', detail: true },
+  { slug: 'button-group', name: 'Button Group', use: 'Share glass toolbar', group: 'Menus and overlays', detail: true },
+  { slug: 'dropdown', name: 'Dropdown Menu', use: 'Expand action menu from button', group: 'Menus and overlays', detail: true },
+  { slug: 'popover', name: 'Popover', use: 'Expand content in place', group: 'Menus and overlays', detail: true },
+  { slug: 'menu', name: 'Menu', use: 'Growth contours and submenus', group: 'Menus and overlays', detail: true },
+  { slug: 'search', name: 'Search', use: 'Hierarchical search and droplet chain', group: 'Choices and forms', detail: true },
+  { slug: 'sweep', name: 'Sweep', use: 'Page wave transition', group: 'show', detail: true },
+]
+export const buttonProps = [
+ ['material', "'clear' | 'tinted'", 'clear', 'glass material'],
+ ['size', "'sm' | 'md' | 'lg' | 'xl'", 'md', 'button size'],
+ ['tint', 'number', 'Determined by rendering layer', 'Glass tinting strength'],
+ ['pull', 'boolean', 'true', 'Whether to allow dragging and stretching'],
+ ['disabled', 'boolean', 'false', 'Disable button'],
+ ['type', "'button' | 'submit' | 'reset'", 'button', 'Native button type'],
+ ['action', '(event: MouseEvent) => unknown', '—', 'Wait for asynchronous results, preventing repeated triggering during the process'],
+]
+export const dropdownProps = [
+ ['label', 'string', 'Required', 'Accessible names for triggers and menus'],
+ ['items', 'readonly GlassMenuEntry[]', 'Required', 'menu item'],
+ ['over', "'center' | 'edge'", 'not set', 'Use original position after setting morph, Otherwise use stretch'],
+ ['from', "'top' | 'bottom'", 'top', 'Original controller expansion direction'],
+ ['side', "'top' | 'bottom'", 'automatic selection', 'The priority placement direction of the elastic layer'],
+ ['align', "'start' | 'center' | 'end'", 'center', 'Horizontal alignment relative to trigger'],
+ ['width', 'number', '176', 'Spring layer width, unit px'],
+ ['disabled', 'boolean', 'false', 'Disable trigger'],
+ ['tempo', 'GlassTempo', 'Inherit global rhythm', 'Inherit engine cadence configuration'],
+ ['triggerClass', 'string', '—', 'trigger CSS Class name'],
+]

@@ -19,3 +19,10 @@
 .component-live-grid .showcase .demo-options{order:initial;margin:0;padding:0 0 24px;gap:24px;font-size:14px;flex-wrap:wrap}
 .component-live-grid .showcase .demo-options .text-button{order:initial;margin:0;padding:0;font-size:14px}
 .component-live-grid .showcase .component-variants .variants-body{margin-bottom:24px}
+
+.language-toggle{flex:none;border:1px solid #cbd1c3;border-radius:999px;background:transparent;padding:6px 12px;cursor:pointer;font-size:13px;line-height:1.4}.language-toggle:hover{background:#e9ede5}@media(max-width:760px){.site-header{gap:10px}.site-header .brand small{display:none}.language-toggle{margin-left:auto}}
+
+body{overflow-x:clip}
+
+
+html{overflow-x:clip}

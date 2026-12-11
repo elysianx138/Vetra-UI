@@ -6,7 +6,7 @@ const checks = [], errors = []
 const base = process.env.VETRA_URL || 'http://127.0.0.1:5182/'
 await mkdir('artifacts', { recursive: true })
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'no-preference' })
+  const context = await browser.newContext({ locale:'zh-CN', viewport: { width: 1440, height: 1080 }, reducedMotion: 'no-preference' })
   await context.addInitScript(() => {
     const stats = window.gpuStats = { draws: 0, textures: 0, contexts: 0 }
     const get = HTMLCanvasElement.prototype.getContext, known = new WeakSet()
@@ -65,7 +65,7 @@ try {
   checks.push('Original wave sweep changes Vue state')
   await page.waitForTimeout(1300)
   assert.equal(errors.length, 0, errors.join('\n'))
-  const mobile = await browser.newPage({viewport:{width:390,height:844}})
+  const mobile = await browser.newPage({locale:'zh-CN',viewport:{width:390,height:844}})
   await mobile.goto(base+'#/components')
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true)
   await mobile.screenshot({path:'artifacts/mobile.png',fullPage:true})
@@ -83,7 +83,7 @@ try {
   assert.equal(after.textures,2,'Only original shared engine cache textures remain')
   assert.equal(after.draws,before.draws,'Unmounted surfaces must stop drawing')
   checks.push('Unmount during pending action removes surfaces/textures and stops drawing')
-  const fallback = await browser.newContext({reducedMotion:'reduce'})
+  const fallback = await browser.newContext({locale:'zh-CN',reducedMotion:'reduce'})
   await fallback.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function(kind,...args){ return kind === 'webgl2' ? null : original.call(this,kind,...args) } })
   const p = await fallback.newPage()
   p.on('pageerror', e => errors.push(e.message))
