@@ -59,3 +59,7 @@ Revalidated: library build, SSR/integrity, playground build, all three browser i
 Removed the showcase universal box-sizing reset that overrode the Action Button label content-box. Browser measurement now reports a 92px outer label for 60px Chinese text plus padding, with no clipping. Added a content-fit regression assertion to tests/browser.mjs. Unified legacy variant disclosures with controls disclosures, and moved replay / slide simulation controls inside their respective disclosures.
 
 Library build, SSR/integrity, playground and public-site builds passed. Main and second-wave browser suites passed, and a targeted 390px check covered expanded card variants, slide reset / simulated failure controls and Action Button success text without horizontal overflow. The combined browser run timed out once on mobile submenu Favourites; a standalone third-wave rerun passed all checks. Desktop and mobile screenshots inspected. Changes are local; deployment remains blocked on the disconnected Cloudflare Git integration.
+
+## Component documentation expansion
+
+Added 13 component detail pages linking to existing interactive examples. All 13 generated Vue examples were type-checked against local source; a 390px browser run visited and reloaded each new route, checked examples, overflow and page errors. This does not cover all API combinations or validate an independently installed package for each example.

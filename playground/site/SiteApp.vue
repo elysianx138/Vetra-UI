@@ -6,15 +6,17 @@ import { GlassSlideToConfirm, GlassButton, GlassDropdownMenu, GlassButtonGroup, 
 import type { GlassMenuEntry } from '../../src'
 import CodeExample from './CodeExample.vue'
 import { catalog, buttonProps, dropdownProps } from './catalog'
+import { componentDocs } from './componentDocs'
 import { buttonCode, dropdownCode, groupCode, aiCode } from './examples'
 import './site.css'
 const previewCode = ref(false)
 const route = ref('/'), drawer = ref(false), filter = ref(''), saved = ref(false), selected = ref('尚未选择')
 const items: GlassMenuEntry[] = [{ id: 'copy', label: '复制' }, { id: 'duplicate', label: '创建副本' }, { id: 'delete', label: '删除', destructive: true }]
 const filtered = computed(() => catalog.filter(c => (c.name + c.use).toLowerCase().includes(filter.value.toLowerCase())))
+const currentDoc = computed(() => componentDocs.find(doc => route.value === '/components/' + doc.slug))
 const isButton = computed(() => route.value === '/components/button')
 const isDropdown = computed(() => route.value === '/components/dropdown')
-const title = computed(() => ({ '/': '让玻璃，折射整个页面。', '/components': '找到适合你的玻璃组件', '/guide': '从第一个按钮开始', '/faq': '遇到问题，从这里排查', '/ai': '让 AI 用对组件', '/compatibility': '兼容、性能与来源' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : '这个页面还不存在')))
+const title = computed(() => ({ '/': '让玻璃，折射整个页面。', '/components': '找到适合你的玻璃组件', '/guide': '从第一个按钮开始', '/faq': '遇到问题，从这里排查', '/ai': '让 AI 用对组件', '/compatibility': '兼容、性能与来源' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : currentDoc.value?.name ?? '这个页面还不存在')))
 async function syncRoute() {
   const hash = window.location.hash.slice(1)
   route.value = hash.startsWith('/') ? hash.split('?')[0] : hash ? '/components' : '/'
@@ -46,7 +48,7 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
 <template>
   <a class="skip-link" href="#content" @click.prevent="focusContent()">跳到主要内容</a>
   <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="主导航"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">组件</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">使用说明</a><a href="#/ai">AI 接入</a><a :href="repo">GitHub</a></nav><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">目录</button></header>
-  <div class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown }">
+  <div class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown || currentDoc }">
     <aside v-if="route !== '/' || drawer" id="site-directory" class="site-sidebar" :class="{ 'drawer-open': drawer }" aria-label="文档目录">
       <p class="nav-label">开始使用</p><a href="#/guide">安装与第一个组件</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a><a href="#/compatibility">兼容与许可</a>
       <p class="nav-label">组件</p><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug" :aria-current="route === '/components/' + c.slug ? 'page' : undefined">{{ c.name }}</a>
@@ -60,7 +62,7 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
         <section class="landing-section landing-start"><h2>从第一个按钮开始。</h2><p>准备环境、安装真实组件包、复制 Vue 示例。每一步都有文件位置和预期结果。</p><div class="hero-actions"><a class="primary-link" href="#/guide">安装与使用</a><a class="secondary-link" href="#/ai">交给 AI 接入</a></div></section>
       </template>
       <template v-else>
-        <p class="eyebrow">{{ isButton || isDropdown ? 'COMPONENTS / 原生 VUE' : 'VETRA UI / DOCUMENTATION' }}</p><h1>{{ title }}</h1>
+        <p class="eyebrow">{{ isButton || isDropdown || currentDoc ? 'COMPONENTS / 原生 VUE' : 'VETRA UI / DOCUMENTATION' }}</p><h1>{{ title }}</h1>
         <template v-if="route === '/components'">
           <p class="lead">点击、拖动、输入，找到适合你界面的交互。</p>
           <label class="catalog-search">搜索组件<input v-model="filter" type="search" placeholder="例如：按钮、Search、下拉" /></label>
@@ -80,6 +82,14 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
           <h2 id="api">Props</h2><div class="table-scroll"><table><thead><tr><th>属性</th><th>类型</th><th>默认值</th><th>用途</th></tr></thead><tbody><tr v-for="row in isButton ? buttonProps : dropdownProps" :key="row[0]"><td v-for="cell in row" :key="cell">{{ cell }}</td></tr></tbody></table></div>
           <h2>状态、事件与插槽</h2><template v-if="isButton"><p><code>@click</code> 接收 MouseEvent；<code>@error</code> 接收 action 抛出的错误。action 等待期间会禁用按钮。异步状态请通过 action 提供，@click 的 Promise 不会自动进入 pending。</p><p>默认插槽是按钮文字；icon-start 与 icon-end 分别位于文字前后。需要液滴融合、加载与成功文案时，使用 Action Button。</p></template><template v-else><p><code>v-model:open</code> 控制开合；<code>v-model:checked</code> 为勾选 id 数组；<code>v-model:radio-values</code> 为 group → value 对象。</p><p><code>@select</code> 接收 GlassMenuEntry；<code>@action-error</code> 接收错误和对应条目。条目可包含 id、label、type、action 等；id 在列表内必须唯一。action 可返回 Promise，失败时保留菜单并报告错误。</p><p>trigger：按钮内容；control：自定义整个触发面；item：接收 { item } 的菜单内容。普通项选择后关闭，checkbox / radio 默认保留，closeOnSelect 可覆盖。</p></template>
           <h2>键盘与使用边界</h2><p>{{ isButton ? 'Tab 聚焦，Enter 或 Space 触发。禁用期间不执行动作。它适合操作；文本输入、导航链接和滑动确认应使用各自对应的元素或组件。' : '聚焦触发器后用方向键展开，方向键移动，Enter 选择，Escape 关闭并返回触发器。原生 Popover 不可用时使用 fixed 降级；复杂嵌套弹层请在目标页面中检查定位与焦点。' }}</p>
+        </template>
+        <template v-else-if="currentDoc">
+          <p class="lead">{{ currentDoc.summary }}</p>
+          <div class="doc-tools"><a :href="'#' + currentDoc.slug">查看实时演示</a><a href="#/guide">安装指南</a></div>
+          <div class="notice">{{ currentDoc.note }} <a :href="'#' + currentDoc.slug">在组件目录中操作演示</a></div>
+          <h2 id="usage">放进你的 Vue 页面</h2><p>先按<a href="#/guide">开始使用</a>安装组件包，然后将示例放进 Vue 单文件组件。</p><CodeExample :code="currentDoc.code" />
+          <h2 id="api">主要接口</h2><ul class="doc-api"><li v-for="entry in currentDoc.api" :key="entry">{{ entry }}</li></ul>
+          <p>完整属性类型可以在编辑器中查看组件声明。<a href="#/compatibility">了解兼容与使用建议</a></p>
         </template>
         <template v-else-if="route === '/guide'">
           <p class="lead">不需要先理解 WebGL。先让一个按钮在本地跑起来，再接入你的业务。</p><div class="notice">当前 npm 和公共安装包尚未发布。在线演示不等于可从公共 npm 安装；请先从 GitHub 下载或克隆仓库，按下面的步骤生成 tgz 安装包。</div>
