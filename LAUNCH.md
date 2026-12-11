@@ -66,3 +66,9 @@ X/Twitter draft:
 ## Cloudflare Pages 上线（2026-12-10）
 
 用户连接 GitHub 并完成 Cloudflare Pages 部署，公开地址：[vetra-ui.pages.dev](https://vetra-ui.pages.dev/)。使用 main、`pnpm build:site`、`playground-dist`、Node 22。对公开地址运行站点浏览器检查通过，覆盖首页滑动、组件详情、交互、复制、移动视口与资源加载；测试脚本同时检查本地构建文件的元信息，不能单凭此结论认定线上元信息已全部验证。GitHub Pages 发布仍因账户账单 / 额度问题受阻。
+
+## 第四批组件更新（2026-12-11）
+
+`6d018dc` 已推送 main。Cloudflare Pages 的该提交检查返回 success（部署 `0d179473-c348-44e1-b56f-406d0b806f82`），并对 https://vetra-ui.pages.dev/ 实际运行新组件站点检查通过：五项目录和详情、邮箱订阅、看板重命名、通知、中英文切换与 390px 布局。npm 仍未发布。
+
+本次 [Validate 48775094232](https://github.com/elysianx138/Vetra-UI/actions/runs/48775094232) 已实际执行；安装、库构建、SSR / 完整性、演示构建均通过，随后 Playwright 安装失败，日志为 `Playwright does not support chromium on ubuntu26.04-x64`。这是 ubuntu-latest 升级与锁定 Playwright 1.57 的环境不兼容，已将 Validate runner 固定到 Ubuntu 24.04；修正后的真实运行结果以 Actions 为准。此记录更新了历史账单拦截状态，不能继续把旧账单原因套用于本次运行。
