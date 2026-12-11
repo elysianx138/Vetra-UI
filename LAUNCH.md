@@ -48,3 +48,11 @@ X/Twitter draft:
 > Building Vetra UI: native Vue 3 liquid-glass components based on Liquid Glass's original renderer and motion. Shared WebGL, spring interactions, v-model and slots. Still alpha; public demo and npm distribution are next. MIT, with upstream attribution.
 
 发布时替换为已经实测的公开链接，配真实操作短片。先收集“哪个组件最想用、在哪种 Vue 项目中用、哪个设备卡顿”的反馈，再排后续工作。
+
+## 2026-12-10 实际发布尝试
+
+用户已授权提交 GitHub 并部署 Pages。README 提交 `05aaa32` 和网站改造提交 `02e23fd` 已推送至 main。
+
+- 仓库仍为 PRIVATE；读取 Pages 配置返回 404，创建 workflow 类型 Pages 返回 422：`Your current plan does not support GitHub Pages for this repository.`
+- 已触发 [Pages 发布运行 48698195359](https://github.com/elysianx138/Vetra-UI/actions/runs/48698195359)。build 没有执行任何步骤，检查注释说明近期付款失败或需要提高 spending limit；deploy 被跳过。这不是托管构建通过或代码构建失败的证据。
+- 尚无已验证在线地址。未修改仓库可见性、套餐或支付设置；等待用户选择公开仓库或保留私有并调整套餐，同时处理 Actions 账户限制后继续部署。
