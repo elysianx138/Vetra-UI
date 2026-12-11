@@ -1,0 +1,38 @@
+export const catalog = [
+  { slug: 'button', name: 'Button', use: '按压与拖拽', group: '操作', detail: true },
+  { slug: 'action-button', name: 'Action Button', use: '异步动作与液滴融合', group: '操作' },
+  { slug: 'tabs', name: 'Tabs', use: '分段选择与镜片游走', group: '选择与表单' },
+  { slug: 'card', name: 'Card / Badge', use: '内容承载与流动文字', group: '展示' },
+  { slug: 'slide-to-confirm', name: 'Slide to Confirm', use: '滑动确认', group: '操作' },
+  { slug: 'slider', name: 'Slider', use: '连续数值', group: '选择与表单' },
+  { slug: 'switch', name: 'Switch', use: '开关状态', group: '选择与表单' },
+  { slug: 'checkbox', name: 'Checkbox', use: '勾选选项', group: '选择与表单' },
+  { slug: 'select', name: 'Select', use: '下拉选择与液态回融', group: '选择与表单' },
+  { slug: 'button-group', name: 'Button Group', use: '共享玻璃工具栏', group: '菜单与浮层' },
+  { slug: 'dropdown', name: 'Dropdown Menu', use: '从按钮展开操作菜单', group: '菜单与浮层', detail: true },
+  { slug: 'popover', name: 'Popover', use: '原位展开内容', group: '菜单与浮层' },
+  { slug: 'menu', name: 'Menu', use: '生长轮廓与子菜单', group: '菜单与浮层' },
+  { slug: 'search', name: 'Search', use: '分层搜索与液滴链', group: '选择与表单' },
+  { slug: 'sweep', name: 'Sweep', use: '页面波浪转场', group: '展示' },
+]
+export const buttonProps = [
+ ['material', "'clear' | 'tinted'", 'clear', '玻璃材质'],
+ ['size', "'sm' | 'md' | 'lg' | 'xl'", 'md', '按钮尺寸'],
+ ['tint', 'number', '由渲染层决定', '玻璃着色强度'],
+ ['pull', 'boolean', 'true', '是否允许拖拽拉伸'],
+ ['disabled', 'boolean', 'false', '禁用按钮'],
+ ['type', "'button' | 'submit' | 'reset'", 'button', '原生按钮类型'],
+ ['action', '(event: MouseEvent) => unknown', '—', '等待异步结果，期间阻止重复触发'],
+]
+export const dropdownProps = [
+ ['label', 'string', '必填', '触发器和菜单的可访问名称'],
+ ['items', 'readonly GlassMenuEntry[]', '必填', '菜单条目'],
+ ['over', "'center' | 'edge'", '未设置', '设置后使用原位 morph，否则使用 stretch'],
+ ['from', "'top' | 'bottom'", 'top', '原版控制器展开方向'],
+ ['side', "'top' | 'bottom'", '自动选择', '弹层优先放置方向'],
+ ['align', "'start' | 'center' | 'end'", 'center', '相对触发器的水平对齐'],
+ ['width', 'number', '176', '弹层宽度，单位 px'],
+ ['disabled', 'boolean', 'false', '禁用触发器'],
+ ['tempo', 'GlassTempo', '继承全局节奏', '沿用引擎节奏配置'],
+ ['triggerClass', 'string', '—', '触发器 CSS 类名'],
+]

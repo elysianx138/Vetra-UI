@@ -20,6 +20,10 @@ The original source files retain their detailed attribution and license notices,
 
 The reference demos use @hugeicons/core-free-icons 4.4.0 (MIT), the same icon paths used in the upstream examples. This is a development dependency; the component package does not import it. Source: https://www.npmjs.com/package/@hugeicons/core-free-icons.
 
+## Documentation site reference
+
+The documentation layout and organisation follow the Liquid Glass site: a slide-led landing page, component gallery, restrained frame rails, and documentation navigation with preview/code panels. These are implemented in native Vue for Vetra UI; upstream branding, sponsorship claims and React installation instructions are not presented as Vetra features.
+
 ## Vetra UI additions
 
 Vue lifecycle adapters, Vue component integration, packaging, playground and validation are distributed under the MIT terms in LICENSE. Original authorship of inherited shader and motion code is not claimed by Vetra UI.

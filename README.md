@@ -23,7 +23,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开终端显示的本地地址，默认 `http://127.0.0.1:5182/`。`playground/` 是组件演示与验证入口，组件源代码在 `src/`，可独立打包使用。
+打开终端显示的本地地址，默认 `http://127.0.0.1:5182/`。`playground/` 是演示与文档站的本地入口，提供组件目录、Button / Dropdown 详情、新手指南、FAQ 和 AI 接入说明；其余组件详情仍在补齐。组件源代码在 `src/`，可独立打包使用。
 
 ## 安装到自己的 Vue 项目
 

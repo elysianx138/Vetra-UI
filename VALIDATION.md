@@ -39,3 +39,17 @@ The sampled Select opening recorded 146 GPU draw calls and 5 texture uploads in 
 This confirms eventual rendering sleep in this scene. It also shows substantial frame delays under this profile. A hardware baseline, direct upstream comparison, drawDom call counts and broader per-component phone profiles remain to be measured before making low-end performance claims. No original shader or spring values were changed to make the profile pass.
 
 Detailed screenshots and JSON reports are generated locally into ignored `artifacts/`. The GitHub Actions workflow runs build, SSR/integrity and browser checks; earlier hosted runs were blocked by the account's billing/spending restriction before any build step started.
+
+## Documentation site first batch — 2026-12-10
+
+Local checks passed: `pnpm build`, `pnpm test`, `pnpm build:playground`, `pnpm test:browser`, `pnpm test:package` (Vue 3.5.26), `pnpm build:site`, and `pnpm test:site` against the static public output at `http://127.0.0.1:5186/Vetra-UI/`.
+
+The site check now covers catalog filtering, Button and Dropdown documentation deep links and reload, demo selection, code-copy content and feedback (clipboard API stubbed for deterministic browser verification), mobile directory navigation, unknown routes, legacy demo anchors, asset failures and page errors. Desktop home/documentation and 390px guide screenshots were visually inspected. Browser interaction checks retain original renderer, motion, cleanup and fallback coverage. Tests now scroll the first demo into view after the new hero, and target the showcase when checking Sweep state.
+
+This is local validation, not a deployment or a real-device certification. Only Button / Dropdown have standalone component documentation in this batch. Other components retain existing demos; full English documentation, homepage lazy mounting, all API pages and real App WebView checks remain pending. Hash routes share the entry HTML metadata.
+
+### Liquid Glass site layout follow-up
+
+The landing now uses a single Slide to Confirm and the original Sweep function to enter the component catalog. Live demos moved from the landing to the catalog; legacy anchors still resolve there. The documentation shell follows the reference site with frame rails, centered navigation, a full component sidebar, right-hand section links and Preview / Code panels. Default Button preview now matches its minimal code example.
+
+Revalidated: library build, SSR/integrity, playground build, all three browser interaction suites, public site build and static-site browser checks at `/Vetra-UI/`. Site checks include the landing slider keyboard confirmation (`End`), navigation through Sweep and Preview / Code switching. Desktop and 390px screenshots inspected. No pixel-parity claim, full English site or public deployment.

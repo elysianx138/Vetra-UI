@@ -69,7 +69,7 @@ Vetra UI 是基于 Liquid Glass 原版渲染与运动底座的独立原生 Vue �
 | `src/style.css` | 包分发样式；演示页全局 reset 不应进入组件包 |
 | `src/popupContext.ts` | Button Group 与 popup 共用触发面、触发项与禁用状态 |
 | `src/usePopupSurface.ts` | popup 的定位、顶层、关闭等待、观察与释放 |
-| `playground/App.vue` | 当前展示首页；仍是本地组件陈列，不是完整文档站 |
+| `playground/App.vue` | 原有演示陈列，由新站点壳加载；`playground/site/` 新增首批 Vue 文档页面，尚未公开部署 |
 | `playground/ThirdComponents.vue` | 最近一轮恢复的原版对应演示 |
 | `playground/ReferenceGrid.vue`、`ReferenceToolbar.vue`、`ReferenceIcon.ts` | 对应原版网格、工具组和相同 Hugeicons 路径；仅演示使用 |
 | `playground/validation.html`、`third-validation.html` | 交互测试入口；公共站构建不能包含它们 |

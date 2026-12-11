@@ -92,7 +92,7 @@ try{
  await p.getByRole('combobox',{name:'Find',exact:true}).fill('按钮');await p.getByRole('option',{name:/Glass Button/}).click();await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-third-state]').textContent).query==='')
  checks.push('No WebGL2 / no native Popover API / reduced motion: actions, popover and search remain functional')
  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
- mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto(base)
+ mobile.on('pageerror',e=>errors.push(e.message));await mobile.goto(base+'#/components')
  assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  await mobile.locator('[data-demo=menu]').getByRole('button',{name:'More',exact:true}).tap();await mobile.getByRole('menuitem',{name:'Move to',exact:true}).tap();await mobile.getByRole('menuitem',{name:'Favourites',exact:true}).tap()
  await mobile.locator('[data-demo=search]').scrollIntoViewIfNeeded();await mobile.getByRole('combobox',{name:'Search',exact:true}).fill('n');await mobile.waitForTimeout(500);await mobile.screenshot({path:'artifacts/search-mobile.png'})
