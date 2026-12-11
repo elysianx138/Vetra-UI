@@ -4,7 +4,7 @@ Native Vue 3 liquid-glass components, based on [Liquid Glass](https://github.com
 
 [Live demo](https://vetra-ui.pages.dev/) · [Components](https://vetra-ui.pages.dev/#/components) · [Getting started](https://vetra-ui.pages.dev/#/guide) · [简体中文](./README.zh-CN.md)
 
-[![Vetra UI website](./docs/assets/showcase.png)](https://vetra-ui.pages.dev/)
+[![Vetra UI liquid glass component demo](./docs/assets/demo-zh.gif)](https://vetra-ui.pages.dev/)
 
 Vetra UI adapts Liquid Glass for Vue 3, preserving its WebGL2 rendering, refraction and spring motion while providing native Vue state, events and slots. It is independently maintained and is not an official upstream release. React, React DOM, Three.js and Tailwind are not runtime requirements.
 

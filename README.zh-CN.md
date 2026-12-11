@@ -4,7 +4,7 @@
 
 [在线体验](https://vetra-ui.pages.dev/) · [组件演示](https://vetra-ui.pages.dev/#/components) · [开始使用](https://vetra-ui.pages.dev/#/guide) · [English](./README.md)
 
-[![Vetra UI 官网](./docs/assets/showcase.png)](https://vetra-ui.pages.dev/)
+[![Vetra UI 液态玻璃组件交互演示](./docs/assets/demo-zh.gif)](https://vetra-ui.pages.dev/)
 
 Vetra UI 基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 二次开发，将组件层原生重构为 Vue，保留上游的 WebGL2 渲染与运动效果。用 Vue 的 `v-model`、事件和插槽即可接入，不需要了解 shader 或物理参数。
 
