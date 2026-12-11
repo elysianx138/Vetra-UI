@@ -8,8 +8,8 @@ const save=()=>new Promise(resolve=>setTimeout(resolve,900))
 const options=[{value:'design',label:'设计'},{value:'code',label:'开发'},{value:'ship',label:'发布'}]
 </script>
 <template>
-  <details class="component-variants" @toggle="expanded=($event.target as HTMLDetailsElement).open"><summary>更多变体 <span>材质与参数 ↗</span></summary>
-    <div v-if="expanded" class="variants-body" :data-variants="kind">
+  <details class="component-variants" @toggle="expanded=($event.target as HTMLDetailsElement).open"><summary>更多变体 · 材质与参数</summary>
+    <div v-if="expanded" class="variants-body" :data-variants="kind"><slot />
       <template v-if="kind==='button'">
         <section><h3>材质 / material</h3><div class="variant-row"><GlassButton size="lg">Clear</GlassButton><GlassButton size="lg" material="tinted" style="background:#0759ff">Save</GlassButton><GlassButton size="lg" material="tinted" style="background:#e90040">Delete</GlassButton><GlassButton size="lg" :tint=".35">Share</GlassButton></div></section>
         <section><h3>透明度 / tint</h3><div class="variant-row tint-row"><span v-for="value in [0,.25,.5,.75,1]" :key="value" class="tint-sample"><i/><GlassButton :tint="value" size="lg">{{value}}</GlassButton></span></div></section>

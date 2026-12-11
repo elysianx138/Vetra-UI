@@ -53,3 +53,7 @@ Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留
 新增站点导航、可筛选组件目录、Button / Dropdown 独立详情、新手安装指南、FAQ、AI 接入和兼容许可页。既有演示继续保留，组件与 core 未改动；详情覆盖不表示其他组件 API 文档已补齐。采用 hash 路由，兼容旧演示锚点。公开站点尚未部署，英文站、首页重型演示按需挂载和其余组件详情仍待完成。
 
 网站布局按 Liquid Glass 实际站点继续调整：首页使用 Slide to Confirm 和原版 Sweep 进入组件页，实时陈列移至组件目录；文档增加三栏导航及 Preview / Code 面板。未改动组件引擎或物理参数，未扩展已迁移组件范围。旧演示锚点现在进入组件页并定位对应演示。
+
+## 演示排版修正
+
+统一旧版变体入口与新 controls 的折叠区排版，将演示重放 / 模拟失败操作纳入折叠区。移除演示容器通配的 box-sizing 覆盖，恢复 Action Button 标签自身的 content-box，避免中文标签被裁切。组件渲染与运动逻辑未改变。

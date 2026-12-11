@@ -53,3 +53,9 @@ This is local validation, not a deployment or a real-device certification. Only 
 The landing now uses a single Slide to Confirm and the original Sweep function to enter the component catalog. Live demos moved from the landing to the catalog; legacy anchors still resolve there. The documentation shell follows the reference site with frame rails, centered navigation, a full component sidebar, right-hand section links and Preview / Code panels. Default Button preview now matches its minimal code example.
 
 Revalidated: library build, SSR/integrity, playground build, all three browser interaction suites, public site build and static-site browser checks at `/Vetra-UI/`. Site checks include the landing slider keyboard confirmation (`End`), navigation through Sweep and Preview / Code switching. Desktop and 390px screenshots inspected. No pixel-parity claim, full English site or public deployment.
+
+## Catalog disclosures and Chinese action label
+
+Removed the showcase universal box-sizing reset that overrode the Action Button label content-box. Browser measurement now reports a 92px outer label for 60px Chinese text plus padding, with no clipping. Added a content-fit regression assertion to tests/browser.mjs. Unified legacy variant disclosures with controls disclosures, and moved replay / slide simulation controls inside their respective disclosures.
+
+Library build, SSR/integrity, playground and public-site builds passed. Main and second-wave browser suites passed, and a targeted 390px check covered expanded card variants, slide reset / simulated failure controls and Action Button success text without horizontal overflow. The combined browser run timed out once on mobile submenu Favourites; a standalone third-wave rerun passed all checks. Desktop and mobile screenshots inspected. Changes are local; deployment remains blocked on the disconnected Cloudflare Git integration.
