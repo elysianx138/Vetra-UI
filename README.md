@@ -173,7 +173,7 @@ const layers = [{ value: 'local', label: '本地', icon: '◈', items: [{ value:
 
 目标为 Vue 3.5+ Web 项目。真实安装包已经验证 Vue 3.5.0、3.5.26；Chromium 和 Playwright WebKit 基础交互与绘制通过。Nuxt、真实 iPhone、国内 App WebView 和其他 UI 框架混用尚未认证，详见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
 
-中英文 README 与 GitHub Pages 手动工作流已准备，`pnpm build:site` 构建只含展示页的静态站点。当前仓库仍私有，在线站点和 npm 均未公开发布，宣传顺序见 [LAUNCH.md](./LAUNCH.md)。
+中英文 README 与 GitHub Pages 手动工作流已准备，`pnpm build:site` 构建只含展示页的静态站点。仓库现已公开并启用 GitHub Pages；发布工作流被 GitHub 账户付款 / spending limit 限制拦截，在线站点尚未完成部署，npm 也尚未发布，宣传顺序见 [LAUNCH.md](./LAUNCH.md)。
 
 ## 效果和性能
 

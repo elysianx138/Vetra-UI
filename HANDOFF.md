@@ -23,7 +23,7 @@ Vetra UI 是基于 Liquid Glass 原版渲染与运动底座的独立原生 Vue �
 | --- | --- |
 | 工作目录 | `C:/Users/shiko/Desktop/Vetra-UI`；不要把 Vue 项目写进原 React 仓库 |
 | 原版本地参考 | `C:/Users/shiko/Desktop/liquid-glass`，主要读 `src/components/liquid-glass/` 与 `src/docs/demos/` |
-| GitHub | [elysianx138/Vetra-UI](https://github.com/elysianx138/Vetra-UI)，默认分支 `main`，当前 PRIVATE |
+| GitHub | [elysianx138/Vetra-UI](https://github.com/elysianx138/Vetra-UI)，默认分支 `main`，当前 PUBLIC（用户已授权公开） |
 | 版本 | `0.3.0-alpha.0`，仍处于迁移中的 Alpha |
 | 包名 | `vetra-ui` 是本地包名；尚未发布 npm，也未确认公共注册表名称可用性 |
 | 演示站 | 本地可运行；公共构建与手动 Pages 工作流已准备，但未上线 |
@@ -32,7 +32,7 @@ Vetra UI 是基于 Liquid Glass 原版渲染与运动底座的独立原生 Vue �
 
 上游参考提交记录在 [UPSTREAM.json](./UPSTREAM.json)：`476bd84cf60d344ce76c76625bfde2ece43bfe4b`。本地原版工作目录可能继续变化；需要对照被迁移的版本，不要直接把最新文件覆盖到 core。
 
-2026-12-10 已通过 GitHub CLI 复核：仓库仍私有、About homepage 为空；基线提交对应的 [Validate 运行](https://github.com/elysianx138/Vetra-UI/actions/runs/48563359169) 失败。检查注释表明：账户近期付款失败或 spending limit 需要提高，build 没有执行步骤。**这既不是托管 CI 通过，也不是已证明代码构建失败。** 后续发布前重新检查，不要为了绕开限制擅自公开仓库或更改账户设置。
+2026-12-10 早期通过 GitHub CLI 复核时：仓库仍私有、About homepage 为空；基线提交对应的 [Validate 运行](https://github.com/elysianx138/Vetra-UI/actions/runs/48563359169) 失败。检查注释表明：账户近期付款失败或 spending limit 需要提高，build 没有执行步骤。**这既不是托管 CI 通过，也不是已证明代码构建失败。** 后续发布前重新检查，不要为了绕开限制擅自公开仓库或更改账户设置。
 
 ## 已接入的范围
 
@@ -132,4 +132,4 @@ pnpm dev
 
 ## 最新发布尝试（2026-12-10）
 
-网站改造 `02e23fd` 已推送。用户已要求 Pages 在线展示，但创建 Pages 被当前私有仓库套餐限制拒绝（422）；发布工作流在构建前又被付款 / spending limit 限制拦截。详情与运行链接见 LAUNCH.md。未公开仓库，未产生已验证的在线地址。
+网站改造 `02e23fd` 已推送。用户已要求 Pages 在线展示，但创建 Pages 被当前私有仓库套餐限制拒绝（422）；发布工作流在构建前又被付款 / spending limit 限制拦截。详情与运行链接见 LAUNCH.md。随后用户明确授权公开：仓库现已 PUBLIC，Pages 已启用，但再次发布仍被账户付款 / spending limit 限制拦在任何构建步骤之前；尚无已验证在线地址。

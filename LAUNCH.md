@@ -1,6 +1,6 @@
 # GitHub 页面与宣传准备
 
-当前是发布准备稿：仓库仍私有、npm 尚未发布、在线站点尚未部署。这里的文案没有向任何社交账户发送。
+当前仓库已按用户授权公开并启用 Pages；npm 尚未发布，在线站点尚未部署。这里的文案没有向任何社交账户发送。
 
 接手背景与验证边界见 [HANDOFF.md](./HANDOFF.md)；下一阶段 GitHub 整理、演示站结构和实施验收见 [ROADMAP.md](./ROADMAP.md)。本文保留部署准备与传播草稿，不表示已经启动发布。
 
@@ -53,6 +53,12 @@ X/Twitter draft:
 
 用户已授权提交 GitHub 并部署 Pages。README 提交 `05aaa32` 和网站改造提交 `02e23fd` 已推送至 main。
 
-- 仓库仍为 PRIVATE；读取 Pages 配置返回 404，创建 workflow 类型 Pages 返回 422：`Your current plan does not support GitHub Pages for this repository.`
+- 首次尝试时仓库为 PRIVATE；读取 Pages 配置返回 404，创建 workflow 类型 Pages 返回 422：`Your current plan does not support GitHub Pages for this repository.`
 - 已触发 [Pages 发布运行 48698195359](https://github.com/elysianx138/Vetra-UI/actions/runs/48698195359)。build 没有执行任何步骤，检查注释说明近期付款失败或需要提高 spending limit；deploy 被跳过。这不是托管构建通过或代码构建失败的证据。
-- 尚无已验证在线地址。未修改仓库可见性、套餐或支付设置；等待用户选择公开仓库或保留私有并调整套餐，同时处理 Actions 账户限制后继续部署。
+- 首次尝试未更改可见性，随后用户明确授权将仓库公开并继续部署（后续结果见下文）。
+
+### 用户授权公开后的结果
+
+仓库已改为 PUBLIC，GitHub Pages 创建成功，配置为 workflow 发布、HTTPS。GitHub 返回的预期站点地址为 `https://elysianx138.github.io/Vetra-UI/`，**目前尚未成功部署，不作为可用演示链接宣传**。
+
+第二次 [Pages 发布运行 48698349754](https://github.com/elysianx138/Vetra-UI/actions/runs/48698349754) 仍在任何构建步骤之前失败，注释明确要求检查账户付款或 spending limit；deploy 被跳过。剩余操作：用户处理 GitHub Billing & plans 后，重新手动运行 pages.yml，等待发布成功并验证真实地址，再更新 About 和演示链接。未修改支付设置或 npm 发布状态。
