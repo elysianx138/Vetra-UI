@@ -6,6 +6,7 @@ try{
  const page=await browser.newPage({viewport:{width:1100,height:1000}}),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  await page.goto((process.env.VETRA_URL||'http://127.0.0.1:5182/')+'fourth-validation.html')
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector('.vetra-toaster')).position==='fixed');
  const input=page.getByRole('textbox',{name:'Email'})
  await input.fill('hello@example.com');await page.getByRole('button',{name:'Clear',exact:true}).click();assert.equal(await input.inputValue(),'');assert.equal(await input.evaluate(e=>e===document.activeElement),true)
  await input.fill('invalid');await page.getByRole('button',{name:'Validate',exact:true}).click();await page.locator('.vetra-input-pill').waitFor()

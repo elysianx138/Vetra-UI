@@ -1,11 +1,12 @@
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),headless:true,args:['--enable-unsafe-swiftshader']})
+const browser=await chromium.launch({...(process.platform==='win32'&&process.env.VETRA_BUNDLED_CHROMIUM!=='1'?{channel:'chrome'}:{}),headless:true,args:['--enable-unsafe-swiftshader']})
 try{
- const page=await browser.newPage({viewport:{width:1200,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto((process.env.VETRA_URL||'http://127.0.0.1:5182/')+'fourth-validation.html')
+ const page=await browser.newPage({viewport:{width:1200,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{window.__swipeEvents=[];for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>window.__swipeEvents.push({type,tag:event.target.tagName,toast:!!event.target.closest('[data-glass-toast]'),x:event.clientX,y:event.clientY,buttons:event.buttons}),true)});await page.goto((process.env.VETRA_URL||'http://127.0.0.1:5182/')+'fourth-validation.html')
+ assert.equal(await page.locator('.vetra-toaster').evaluate(e=>getComputedStyle(e).position),'fixed','distributed component CSS must be loaded before pointer tests');
  const add=(data)=>page.evaluate(data=>window.__fourth.toaster.push(data),data)
  for(const direction of ['left','right','up','down']){
-  await add({title:'Swipe '+direction,duration:0});const toast=page.locator('[data-glass-toast]');await toast.waitFor();await page.waitForTimeout(900);const b=await toast.boundingBox(),x=b.x+b.width*.3,y=b.y+b.height*.5;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+(direction==='left'?-90:direction==='right'?90:0),y+(direction==='up'?-45:direction==='down'?65:0),{steps:6});await page.mouse.up();await toast.waitFor({state:'detached'});console.log('PASS Toast swipe '+direction)
+  await add({title:'Swipe '+direction,duration:0});const toast=page.locator('[data-glass-toast]');await toast.waitFor();await page.waitForTimeout(900);const b=await toast.boundingBox(),x=b.x+b.width*.3,y=b.y+b.height*.5;await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+(direction==='left'?-90:direction==='right'?90:0),y+(direction==='up'?-45:direction==='down'?65:0),{steps:6});await page.mouse.up();try{await toast.waitFor({state:'detached',timeout:8000})}catch(error){console.log(JSON.stringify({direction,events:await page.evaluate(()=>window.__swipeEvents),html:await toast.first().evaluate(el=>el.outerHTML.slice(0,1800))}));throw error}console.log('PASS Toast swipe '+direction)
  }
  await add({title:'Pause me',duration:1200});const toast=page.locator('[data-glass-toast]');await toast.waitFor();await toast.hover();await page.waitForTimeout(1500);assert.equal(await toast.count(),1);await page.mouse.move(1,800);await toast.waitFor({state:'detached',timeout:4000});assert.equal(await toast.count(),0)
  for(let i=0;i<3;i++)await add({title:'Stack '+i,duration:0})
