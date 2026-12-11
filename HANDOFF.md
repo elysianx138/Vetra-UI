@@ -26,7 +26,7 @@ Vetra UI 是基于 Liquid Glass 原版渲染与运动底座的独立原生 Vue �
 | GitHub | [elysianx138/Vetra-UI](https://github.com/elysianx138/Vetra-UI)，默认分支 `main`，当前 PUBLIC（用户已授权公开） |
 | 版本 | `0.3.0-alpha.0`，仍处于迁移中的 Alpha |
 | 包名 | `vetra-ui` 是本地包名；尚未发布 npm，也未确认公共注册表名称可用性 |
-| 演示站 | 本地可运行；公共构建与手动 Pages 工作流已准备，但未上线 |
+| 演示站 | 本地可运行；Cloudflare Pages 已上线：https://vetra-ui.pages.dev/；GitHub Pages 工作流仍受账单限制 |
 | 运行依赖 | Vue peer `^3.5.0`；组件不要求 React、Three.js 或 Tailwind |
 | 许可证 | MIT，保留原版及嵌入效果的署名；见 LICENSE、THIRD_PARTY_NOTICES.md |
 
@@ -132,4 +132,4 @@ pnpm dev
 
 ## 最新发布尝试（2026-12-10）
 
-网站改造 `02e23fd` 已推送。用户已要求 Pages 在线展示，但创建 Pages 被当前私有仓库套餐限制拒绝（422）；发布工作流在构建前又被付款 / spending limit 限制拦截。详情与运行链接见 LAUNCH.md。随后用户明确授权公开：仓库现已 PUBLIC，Pages 已启用，但再次发布仍被账户付款 / spending limit 限制拦在任何构建步骤之前；尚无已验证在线地址。
+网站改造 `02e23fd` 已推送。用户已要求 Pages 在线展示，但创建 Pages 被当前私有仓库套餐限制拒绝（422）；发布工作流在构建前又被付款 / spending limit 限制拦截。详情与运行链接见 LAUNCH.md。随后用户明确授权公开：仓库现已 PUBLIC，Pages 已启用，但再次发布仍被账户付款 / spending limit 限制拦在任何构建步骤之前；随后 Cloudflare Pages 已上线并通过公开地址基础浏览器检查，见 LAUNCH.md。

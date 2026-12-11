@@ -1,6 +1,6 @@
 # Vetra UI
 
-简体中文 · [English](./README.en.md) · [兼容范围](./COMPATIBILITY.md) · [迁移进度](./MIGRATION.md) · [验证记录](./VALIDATION.md)
+[在线演示](https://vetra-ui.pages.dev/) · 简体中文 · [English](./README.en.md) · [兼容范围](./COMPATIBILITY.md) · [迁移进度](./MIGRATION.md) · [验证记录](./VALIDATION.md)
 
 ![Vetra UI 的真实 Vue 渲染预览](./docs/assets/showcase.png)
 
@@ -8,7 +8,7 @@ Vetra UI 是基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) �
 
 项目保留并适配原版的 WebGL2 渲染、折射、弹簧和运动逻辑，由 Vue 组件负责状态、事件、表单和生命周期。它是独立维护的 Vue 适配项目，不是上游作者发布的官方 Vue 版本；组件运行不依赖 React、React DOM、Three.js 或 Tailwind。
 
-**当前版本：`0.3.0-alpha.0`，处于迁移中的 Alpha 阶段。** 组件库尚未覆盖原版完整目录，npm 包和公共演示站均未发布。`vetra-ui` 目前是本地包名，尚未确认公共注册表名称可用；请使用下方的本地安装包方式，暂不要从公共注册表安装。
+**当前版本：`0.3.0-alpha.0`，处于迁移中的 Alpha 阶段。** 组件库尚未覆盖原版完整目录，npm 包尚未发布，公共演示站已上线。`vetra-ui` 目前是本地包名，尚未确认公共注册表名称可用；请使用下方的本地安装包方式，暂不要从公共注册表安装。
 
 Button、Tabs、表单控件、菜单和 Search 等已接入；Input、Dialog、Accordion、Toast 和 Date Reel 等仍待迁移。已接入不表示所有原版 API、无障碍场景或逐帧效果均已完成对齐。详见 [迁移清单](./MIGRATION.md) 和 [兼容范围](./COMPATIBILITY.md)。
 
@@ -173,7 +173,7 @@ const layers = [{ value: 'local', label: '本地', icon: '◈', items: [{ value:
 
 目标为 Vue 3.5+ Web 项目。真实安装包已经验证 Vue 3.5.0、3.5.26；Chromium 和 Playwright WebKit 基础交互与绘制通过。Nuxt、真实 iPhone、国内 App WebView 和其他 UI 框架混用尚未认证，详见 [COMPATIBILITY.md](./COMPATIBILITY.md)。
 
-中英文 README 与 GitHub Pages 手动工作流已准备，`pnpm build:site` 构建只含展示页的静态站点。仓库现已公开并启用 GitHub Pages；发布工作流被 GitHub 账户付款 / spending limit 限制拦截，在线站点尚未完成部署，npm 也尚未发布，宣传顺序见 [LAUNCH.md](./LAUNCH.md)。
+中英文 README 与 GitHub Pages 手动工作流已准备，`pnpm build:site` 构建只含展示页的静态站点。仓库已公开，演示站通过 Cloudflare Pages 上线：[vetra-ui.pages.dev](https://vetra-ui.pages.dev/)。GitHub Pages 工作流仍受到 GitHub 账户付款 / spending limit 限制；npm 尚未发布，宣传顺序见 [LAUNCH.md](./LAUNCH.md)。
 
 ## 效果和性能
 

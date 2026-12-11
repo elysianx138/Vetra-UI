@@ -1,6 +1,6 @@
 # GitHub 页面与宣传准备
 
-当前仓库已按用户授权公开并启用 Pages；npm 尚未发布，在线站点尚未部署。这里的文案没有向任何社交账户发送。
+当前仓库已公开；演示站已部署到 Cloudflare Pages，npm 尚未发布。这里的文案没有向任何社交账户发送。
 
 接手背景与验证边界见 [HANDOFF.md](./HANDOFF.md)；下一阶段 GitHub 整理、演示站结构和实施验收见 [ROADMAP.md](./ROADMAP.md)。本文保留部署准备与传播草稿，不表示已经启动发布。
 
@@ -62,3 +62,7 @@ X/Twitter draft:
 仓库已改为 PUBLIC，GitHub Pages 创建成功，配置为 workflow 发布、HTTPS。GitHub 返回的预期站点地址为 `https://elysianx138.github.io/Vetra-UI/`，**目前尚未成功部署，不作为可用演示链接宣传**。
 
 第二次 [Pages 发布运行 48698349754](https://github.com/elysianx138/Vetra-UI/actions/runs/48698349754) 仍在任何构建步骤之前失败，注释明确要求检查账户付款或 spending limit；deploy 被跳过。剩余操作：用户处理 GitHub Billing & plans 后，重新手动运行 pages.yml，等待发布成功并验证真实地址，再更新 About 和演示链接。未修改支付设置或 npm 发布状态。
+
+## Cloudflare Pages 上线（2026-12-10）
+
+用户连接 GitHub 并完成 Cloudflare Pages 部署，公开地址：[vetra-ui.pages.dev](https://vetra-ui.pages.dev/)。使用 main、`pnpm build:site`、`playground-dist`、Node 22。对公开地址运行站点浏览器检查通过，覆盖首页滑动、组件详情、交互、复制、移动视口与资源加载；测试脚本同时检查本地构建文件的元信息，不能单凭此结论认定线上元信息已全部验证。GitHub Pages 发布仍因账户账单 / 额度问题受阻。
