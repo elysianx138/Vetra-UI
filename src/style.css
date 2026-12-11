@@ -196,3 +196,5 @@
 .vetra-dialog[open]::backdrop{opacity:1;transition:opacity .2s ease-out}.vetra-dialog[data-ending-style]::backdrop{opacity:0;transition-duration:.15s}@starting-style{.vetra-dialog[open]::backdrop{opacity:0}}
 
 .vetra-input-sm .vetra-input-clear svg{width:14px;height:14px}.vetra-input-lg .vetra-input-clear svg{width:18px;height:18px}.vetra-input-affix svg{width:16px;height:16px}.vetra-input-sm .vetra-input-affix svg{width:14px;height:14px}.vetra-input-lg .vetra-input-affix svg{width:18px;height:18px}@media(min-width:640px){.vetra-input-sm{font-size:13px}.vetra-input-md{font-size:14px}}
+
+.vetra-accordion-pills.is-quick [data-glass-accordion-panel][data-open]{transition-duration:0s}

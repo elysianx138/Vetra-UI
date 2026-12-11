@@ -56,7 +56,7 @@ try{
  assert.equal(await page.locator('canvas').count(),0)
  checks.push('Unmount during pending action cleans renderer hosts without stale state errors')
  const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
- phone.on('pageerror',e=>errors.push(e.message));await phone.goto(base+'#/components')
+ phone.on('pageerror',e=>errors.push(e.message));await phone.addInitScript(()=>localStorage.setItem('vetra-ui-locale','zh-CN'));await phone.goto(base+'#/components')
  assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  await phone.locator('article').filter({has:phone.locator('.stage-press')}).locator('summary').click()
  const variants=phone.locator('[data-variants=button]');await variants.waitFor({state:'visible'})

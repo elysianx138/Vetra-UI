@@ -94,3 +94,5 @@ FourthScenes.vue 接入中英文组件目录、左侧导航和 Input / Dialog / 
 本轮最终公开构建检查：pnpm build:site / test:site 通过，排除三份 validation HTML；体积提示的公共主 JS 约 632 kB（压缩前），不是 FPS 或真实设备性能测量。新增浏览器脚本在 Windows 使用 Chrome、其他平台使用 Playwright Chromium，并接入 Validate 的 test:parity 步骤；托管 CI 是否实际运行成功需要另查。
 
 线上更新：提交 6d018dc 的 Cloudflare Pages 检查 success，生产地址的 tests/site-fourth.mjs 已通过。GitHub Validate 48775094232 的 Linux 构建 / SSR / 演示已通过，失败在 Playwright 1.57 不支持新的 ubuntu-latest（26.04）；runner 已固定 ubuntu-24.04，后续结果应检查实际运行，不把该环境失败写成组件失败或托管 CI 已全部通过。
+
+Ubuntu 24.04 修正后的 Validate 48775667579 已通过浏览器安装和首轮交互，随后旧 second-wave 手机测试因 Linux 默认英文、却断言中文“新增”按钮而失败。该中文测试已显式选择 zh-CN，避免受宿主语言影响；本地该轮复测通过。
