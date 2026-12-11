@@ -1,23 +1,25 @@
 # Vetra UI
 
-[English](./README.en.md) · 简体中文 · [兼容范围](./COMPATIBILITY.md) · [GitHub 与宣传准备](./LAUNCH.md)
-
-维护与接手：[项目现状](./HANDOFF.md) · [GitHub 与演示站下一阶段计划](./ROADMAP.md)
+简体中文 · [English](./README.en.md) · [兼容范围](./COMPATIBILITY.md) · [迁移进度](./MIGRATION.md) · [验证记录](./VALIDATION.md)
 
 ![Vetra UI 的真实 Vue 渲染预览](./docs/assets/showcase.png)
 
-基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 渲染底座的原生 Vue 3 液态玻璃组件库。
+Vetra UI 是基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 的原生 Vue 3 液态玻璃组件库，面向希望在 Vue Web 项目中直接使用交互式玻璃效果的开发者和设计师。
 
-保留原版 WebGL2 着色器、弹簧与运动逻辑，把 React 组件层迁移到 Vue。运行时依赖 Vue，不包含 React、React DOM、Three.js，也没有把原版 React 组件嵌入 Vue。
+项目保留并适配原版的 WebGL2 渲染、折射、弹簧和运动逻辑，由 Vue 组件负责状态、事件、表单和生命周期。它是独立维护的 Vue 适配项目，不是上游作者发布的官方 Vue 版本；组件运行不依赖 React、React DOM、Three.js 或 Tailwind。
 
-**当前版本：`0.3.0-alpha.0`。这是持续迁移中的 Alpha 版本，尚未覆盖原版完整目录，也尚未发布 npm。** `vetra-ui` 是本地包名，暂时不要运行 `pnpm add vetra-ui` 从公共注册表安装。
+**当前版本：`0.3.0-alpha.0`，处于迁移中的 Alpha 阶段。** 组件库尚未覆盖原版完整目录，npm 包和公共演示站均未发布。`vetra-ui` 目前是本地包名，尚未确认公共注册表名称可用；请使用下方的本地安装包方式，暂不要从公共注册表安装。
+
+Button、Tabs、表单控件、菜单和 Search 等已接入；Input、Dialog、Accordion、Toast 和 Date Reel 等仍待迁移。已接入不表示所有原版 API、无障碍场景或逐帧效果均已完成对齐。详见 [迁移清单](./MIGRATION.md) 和 [兼容范围](./COMPATIBILITY.md)。
+
+[本地开发](#本地开发) · [安装与使用](#安装到自己的-vue-项目) · [组件列表](#已接入的组件与效果) · [来源与许可](#来源与许可) · [项目路线](./ROADMAP.md)
 
 ## 本地开发
 
 需要 Node.js 20.19+ 或 22.12+，使用 pnpm。
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -31,7 +33,7 @@ pnpm dev
 pnpm pack --pack-destination artifacts
 ```
 
-然后在自己的 Vue 项目安装这个真实文件（替换成自己的绝对路径）：
+然后在 Vue 3.5 或更高兼容版本的项目中安装这个真实文件（替换成自己的绝对路径）：
 
 ```sh
 pnpm add /path/to/vetra-ui-0.3.0-alpha.0.tgz
@@ -39,32 +41,16 @@ pnpm add /path/to/vetra-ui-0.3.0-alpha.0.tgz
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
-import { GlassButton, GlassActionButton, GlassTabs } from 'vetra-ui'
+import { GlassButton } from 'vetra-ui'
 import 'vetra-ui/style.css'
 
-const range = ref<string | null>('week')
-const options = [
-  { value: 'day', label: '日' },
-  { value: 'week', label: '周' },
-  { value: 'month', label: '月' },
-]
-async function publish() {
-  const response = await fetch('/api/publish', { method: 'POST' })
-  if (!response.ok) throw new Error('发布失败')
+function save() {
+  console.log('收藏灵感')
 }
 </script>
 
 <template>
-  <GlassButton @click="console.log('clicked')">收藏灵感</GlassButton>
-  <GlassActionButton
-    :action="publish"
-    label="发布作品"
-    pending-label="正在发布"
-    success-label="发布成功"
-    error-label="重试"
-  />
-  <GlassTabs v-model="range" :options="options" label="日历范围" />
+  <GlassButton @click="save">收藏灵感</GlassButton>
 </template>
 ```
 
@@ -218,6 +204,8 @@ pnpm test:browser
 
 ## 来源与许可
 
-原版作者：Bilal Abdullah Gürşen。原版项目 MIT。Vetra UI 对原版引擎、材质与运动逻辑进行 Vue 适配，独立维护组件接口和发布；不是原作者的官方 Vue 发行版。
+Vetra UI 采用 [MIT 许可证](./LICENSE)。MIT 允许使用、复制、修改、分发、再许可和商业使用；分发软件或其主要部分时，须保留原有版权声明和许可声明。软件按“现状”提供，不附带许可证中所述的保证；完整条款以 [LICENSE](./LICENSE) 原文为准。
 
-[LICENSE](./LICENSE) 保留原作者许可；[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 说明继承代码与波浪转场来源；[UPSTREAM.json](./UPSTREAM.json) 记录源代码版本、未改动文件与迁移渲染逻辑的校验值。
+本项目基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass)，原作者为 **Bilal Abdullah Gürşen**，其原版代码采用 MIT 许可。Vetra UI 保留了上游渲染、光学和运动代码及相关署名；Vue 适配、组件集成、打包、演示和验证工作同样按 MIT 条款分发。Vetra UI 不声称继承的引擎或运动代码由本项目原创。
+
+代码中还包含上游保留的第三方效果署名和许可说明，演示使用 Hugeicons Free。复制或再分发时，请同时保留适用的版权、许可和源码内声明；具体来源见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。[UPSTREAM.json](./UPSTREAM.json) 记录上游参考版本及源码完整性校验。
