@@ -96,3 +96,5 @@ FourthScenes.vue 接入中英文组件目录、左侧导航和 Input / Dialog / 
 线上更新：提交 6d018dc 的 Cloudflare Pages 检查 success，生产地址的 tests/site-fourth.mjs 已通过。GitHub Validate 48775094232 的 Linux 构建 / SSR / 演示已通过，失败在 Playwright 1.57 不支持新的 ubuntu-latest（26.04）；runner 已固定 ubuntu-24.04，后续结果应检查实际运行，不把该环境失败写成组件失败或托管 CI 已全部通过。
 
 Ubuntu 24.04 修正后的 Validate 48775667579 已通过浏览器安装和首轮交互，随后旧 second-wave 手机测试因 Linux 默认英文、却断言中文“新增”按钮而失败。该中文测试已显式选择 zh-CN，避免受宿主语言影响；本地该轮复测通过。
+
+Validate 48776459883 已通过既有三轮浏览器检查，第四批夹具在依赖字体换行的 `height > 80` 固定排版断言失败；一行内容的卡片本来可以是 80px。该检查改为测量闭合高度并确认展开后确实增高，保留展开状态与内容检查，避免将字体排版差异当作组件失败。
