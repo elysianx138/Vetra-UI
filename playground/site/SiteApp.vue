@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import FourthScenes from '../FourthScenes.vue'
 import Showcase from '../App.vue'
 import ReferenceGrid from '../ReferenceGrid.vue'
 import { GlassSlideToConfirm, GlassButton, GlassDropdownMenu, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator, sweepPage, sweepFrom } from '../../src'
@@ -86,6 +87,7 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
         </template>
         <template v-else-if="currentDoc">
           <p class="lead">{{ currentDoc.summary }}</p>
+          <div v-if="['input','dialog','accordion','toast','date-reel'].includes(currentDoc.slug)" class="showcase fourth-detail"><FourthScenes :key="currentDoc.slug" :only="currentDoc.slug" /></div>
           <div class="doc-tools"><a :href="'#' + currentDoc.slug">查看实时演示</a><a href="#/guide">安装指南</a></div>
           <div class="notice">{{ currentDoc.note }} <a :href="'#' + currentDoc.slug">在组件目录中操作演示</a></div>
           <h2 id="usage">放进你的 Vue 页面</h2><p>先按<a href="#/guide">开始使用</a>安装组件包，然后将示例放进 Vue 单文件组件。</p><CodeExample :code="currentDoc.code" />

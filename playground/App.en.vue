@@ -2,6 +2,7 @@
 import { ref, nextTick } from 'vue'
 import ComponentVariants from './ComponentVariants.en.vue'
 import NewComponents from './NewComponents.en.vue'
+import FourthScenes from './FourthScenes.vue'
 import ThirdComponents from './ThirdComponents.en.vue'
 import { GlassButton, GlassActionButton, GlassTabs, GlassCard, GlassBadge, GlassSwap, sweepPage, sweepFrom } from '../src'
 const range = ref<string|null>('week'), saved = ref(false), night = ref(false), reset = ref(0)
@@ -21,6 +22,7 @@ function theme(event: MouseEvent) {
       <article id="card"><div class="caption"><h2>Card + Badge</h2><span>edge refraction · frosted glass · flowing text</span></div><div class="stage stage-card"><div class="orange-block" /><div class="blue-block" /><span class="backdrop-type">CREATE<br>EVERY DAY.</span><GlassCard class="weather-card"><div class="card-top"><span>HANGZHOU</span><GlassBadge text="Sunny" /></div><strong>24°</strong><p>A gentle breeze.</p><div class="card-bottom"><span>Feels like 25°</span><span>Humidity 62%</span></div></GlassCard></div><ComponentVariants kind="card"/></article>
       <NewComponents/>
       <ThirdComponents/>
+      <FourthScenes english/>
       <article id="sweep" class="wide"><div class="caption"><h2>Sweep</h2><span>Wave transition · Vue state</span></div><div class="stage stage-sweep"><span>Make every transition memorable.</span><GlassButton material="tinted" size="lg" style="background:#171717" @click="theme">Switch canvas <span>→</span></GlassButton></div></article>
     </div>
 

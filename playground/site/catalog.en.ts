@@ -1,4 +1,10 @@
 export const catalog = [
+  {"slug": "input", "name": "Input / Input Error", "use": "Validation and clear droplet", "group": "Choices and forms", "detail": true},
+  {"slug": "dialog", "name": "Dialog / Alert", "use": "Dialogs, alerts and focus return", "group": "Menus and overlays", "detail": true},
+  {"slug": "accordion", "name": "Accordion", "use": "Pill and tile panels", "group": "show", "detail": true},
+  {"slug": "toast", "name": "Toast", "use": "Notification stack and swipe dismissal", "group": "Menus and overlays", "detail": true},
+  {"slug": "date-reel", "name": "Date Reel", "use": "Date and time reels", "group": "Choices and forms", "detail": true},
+
   { slug: 'button', name: 'Button', use: 'Press and drag', group: 'Operation', detail: true },
   { slug: 'action-button', name: 'Action Button', use: 'Asynchronous actions and droplet fusion', group: 'Operation', detail: true },
   { slug: 'tabs', name: 'Tabs', use: 'Segment selection and lens wandering', group: 'Choices and forms', detail: true },

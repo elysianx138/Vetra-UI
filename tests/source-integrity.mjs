@@ -41,6 +41,14 @@ for(const [name,item]of Object.entries(manifest.variables ?? {})){
     visit(file);assert.equal(hash(value),expected,name+' '+variable+' changed')
   }
 }
+for(const [name,item] of Object.entries(manifest.fourthFunctions??{})){
+ const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')
+ for(const [method,expected] of Object.entries(item.hashes))assert.equal(hash(find(source,n=>ts.isFunctionDeclaration(n)&&n.name?.text===method).replace(/^export /,'')),expected,name+' '+method+' original function changed')
+}
+for(const [name,item] of Object.entries(manifest.fourthClasses??{})){
+ const source=await readFile(new URL('../src/core/'+name,import.meta.url),'utf8')
+ assert.equal(hash(find(source,n=>ts.isClassDeclaration(n)&&n.name?.text===item.name).replace(/^export /,'')),item.sha256,name+' original physics class changed')
+}
 async function check(directory) {
   for (const entry of await readdir(directory,{withFileTypes:true})) {
     const path = new URL(entry.name+(entry.isDirectory()?'/':''),directory)

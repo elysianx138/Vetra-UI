@@ -19,7 +19,8 @@
     "README.zh-CN.md",
     "COMPATIBILITY.md",
     "LAUNCH.md",
-    "docs/assets"
+    "docs/assets",
+    "docs/REMAINING_COMPONENTS.md"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -43,14 +44,15 @@
     "build:playground": "vue-tsc --noEmit -p playground/tsconfig.json && vite build --config playground/vite.config.ts",
     "test": "node tests/source-integrity.mjs && node tests/ssr.mjs",
     "prepack": "pnpm build",
-    "test:browser": "node tests/browser.mjs && node tests/second-wave.mjs && node tests/third-wave.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/second-wave.mjs && node tests/third-wave.mjs && node tests/fourth-wave.mjs",
     "test:package": "node tests/package.mjs",
     "perf:phone": "node tests/phone-profile.mjs",
     "test:engines": "node tests/browser-engines.mjs",
     "test:smoke": "node tests/cross-platform-smoke.mjs",
     "test:touch": "node tests/touch-smoke.mjs",
     "build:site": "node scripts/build-site.mjs",
-    "test:site": "node tests/site.mjs"
+    "test:site": "node tests/site.mjs",
+    "test:parity": "node tests/accordion-parity.mjs && node tests/toast-parity.mjs && node tests/date-reel-parity.mjs && node tests/dialog-parity.mjs && node tests/input-parity.mjs && node tests/site-fourth.mjs"
   },
   "devDependencies": {
     "@hugeicons/core-free-icons": "4.4.0",

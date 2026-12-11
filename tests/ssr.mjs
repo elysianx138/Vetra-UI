@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from '@vue/server-renderer'
-import { GlassButton, GlassActionButton, GlassTabs, GlassBadge, GlassCard, GlassSlideToConfirm, GlassSlider, GlassSwitch, GlassCheckbox, GlassSelect,GlassButtonGroup,GlassButtonGroupItem,GlassDropdownMenu,GlassPopover,GlassMenu,GlassSearch } from '../dist/index.js'
+import { GlassButton, GlassActionButton, GlassTabs, GlassBadge, GlassCard, GlassSlideToConfirm, GlassSlider, GlassSwitch, GlassCheckbox, GlassSelect,GlassButtonGroup,GlassButtonGroupItem,GlassDropdownMenu,GlassPopover,GlassMenu,GlassSearch,GlassInput,GlassInputError,GlassDialog,GlassAccordion,GlassDateReel,GlassToaster,createGlassToaster } from '../dist/index.js'
 let remoteCalls=0
 async function render(value) {
   return renderToString(createSSRApp({ render: () => h('main', [
+    h(GlassInput,{modelValue:value,name:'fourth-input'}),
+    h(GlassInputError,{show:true},()=> 'Invalid'),
+    h(GlassDialog,{modelValue:false,title:'Confirm'}),
+    h(GlassAccordion,{items:[{value:'a',title:'A',content:'Content'}]}),
+    h(GlassDateReel,{modelValue:'2026-12-11T14:30'}),
+    h(GlassToaster,{toaster:createGlassToaster()}),
     h(GlassButton, { action: () => Promise.resolve() }, () => '保存'),
     h(GlassActionButton, { label: '发布', action: () => Promise.resolve() }),
     h(GlassTabs, { modelValue: value, options: [{value:'a',label:'A'},{value:'b',label:'B'}], label:'范围', name:'range' }),

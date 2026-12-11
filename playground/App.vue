@@ -2,6 +2,7 @@
 import { ref, nextTick } from 'vue'
 import ComponentVariants from './ComponentVariants.vue'
 import NewComponents from './NewComponents.vue'
+import FourthScenes from './FourthScenes.vue'
 import ThirdComponents from './ThirdComponents.vue'
 import { GlassButton, GlassActionButton, GlassTabs, GlassCard, GlassBadge, GlassSwap, sweepPage, sweepFrom } from '../src'
 const range = ref<string|null>('week'), saved = ref(false), night = ref(false), reset = ref(0)
@@ -21,6 +22,7 @@ function theme(event: MouseEvent) {
       <article id="card"><div class="caption"><h2>Card + Badge</h2><span>边缘折射 · 毛玻璃 · 流动文字</span></div><div class="stage stage-card"><div class="orange-block" /><div class="blue-block" /><span class="backdrop-type">CREATE<br>EVERY DAY.</span><GlassCard class="weather-card"><div class="card-top"><span>杭州 / HANGZHOU</span><GlassBadge text="晴天" /></div><strong>24°</strong><p>微风，适合散步。</p><div class="card-bottom"><span>体感 25°</span><span>湿度 62%</span></div></GlassCard></div><ComponentVariants kind="card"/></article>
       <NewComponents/>
       <ThirdComponents/>
+      <FourthScenes/>
       <article id="sweep" class="wide"><div class="caption"><h2>Sweep</h2><span>原版波浪转场 · Vue 状态切换</span></div><div class="stage stage-sweep"><span>让每一次切换，都有回响。</span><GlassButton material="tinted" size="lg" style="background:#171717" @click="theme">切换画布 <span>→</span></GlassButton></div></article>
     </div>
 

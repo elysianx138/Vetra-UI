@@ -14,7 +14,7 @@ if(process.env.VETRA_PUBLIC_URL){const url=new URL(process.env.VETRA_PUBLIC_URL)
 html=html.replace('</head>',tags.join('')+'</head>')
 await writeFile(path,html)
 await writeFile('playground-dist/.nojekyll','')
-for(const name of['validation.html','third-validation.html']){
+for(const name of['validation.html','third-validation.html','fourth-validation.html']){
  let exists=false;try{await access('playground-dist/'+name);exists=true}catch{}
  assert.equal(exists,false,'Public site must not include integration fixtures')
 }

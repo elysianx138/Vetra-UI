@@ -27,3 +27,7 @@ The documentation layout and organisation follow the Liquid Glass site: a slide-
 ## Vetra UI additions
 
 Vue lifecycle adapters, Vue component integration, packaging, playground and validation are distributed under the MIT terms in LICENSE. Original authorship of inherited shader and motion code is not claimed by Vetra UI.
+
+## Remaining component adapters
+
+Input/error motion is derived from the upstream Lué Studio contact-form reference (https://lue.studio/contact); Accordion tiles retain the upstream Skiper UI motion reference (https://skiper-ui.com/v1/skiper103). Date Reel physics/drawing and Toast optical/arrival constants are adapted from Liquid Glass. These are inherited implementations and references, not Vetra-authored motion designs. Vue behavior and native DOM integration are maintained here.

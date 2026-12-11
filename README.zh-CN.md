@@ -20,6 +20,8 @@ Vetra UI 基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 二�
 - [新手指南](https://vetra-ui.pages.dev/#/guide)：环境准备、安装、文件位置和运行步骤。
 - [AI 接入](https://vetra-ui.pages.dev/#/ai)：可直接交给 AI 的接入说明。
 
+源码中另已接入 Input / Input Error、Dialog / Alert、Accordion、Toast、Date Reel（含时间模式）的 Alpha 初版，见 [Vue 用法与当前差异](./docs/REMAINING_COMPONENTS.md)。这批已接入网站组件演示与详情页。
+
 ## 组件
 
 | 用途 | 组件 |

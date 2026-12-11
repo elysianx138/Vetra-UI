@@ -1,4 +1,10 @@
 export const catalog = [
+  {"slug": "input", "name": "Input / Input Error", "use": "输入校验与清空液滴", "group": "选择与表单", "detail": true},
+  {"slug": "dialog", "name": "Dialog / Alert", "use": "弹窗、确认与焦点返回", "group": "菜单与浮层", "detail": true},
+  {"slug": "accordion", "name": "Accordion", "use": "Pills / Tiles 折叠面板", "group": "展示", "detail": true},
+  {"slug": "toast", "name": "Toast", "use": "通知堆栈与拖动关闭", "group": "菜单与浮层", "detail": true},
+  {"slug": "date-reel", "name": "Date Reel", "use": "日期与时间滚轮", "group": "选择与表单", "detail": true},
+
   { slug: 'button', name: 'Button', use: '按压与拖拽', group: '操作', detail: true },
   { slug: 'action-button', name: 'Action Button', use: '异步动作与液滴融合', group: '操作', detail: true },
   { slug: 'tabs', name: 'Tabs', use: '分段选择与镜片游走', group: '选择与表单', detail: true },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import FourthScenes from '../FourthScenes.vue'
 import Showcase from '../App.en.vue'
 import ReferenceGrid from '../ReferenceGrid.vue'
 import { GlassSlideToConfirm, GlassButton, GlassDropdownMenu, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator, sweepPage, sweepFrom } from '../../src'
@@ -86,6 +87,7 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
         </template>
         <template v-else-if="currentDoc">
           <p class="lead">{{ currentDoc.summary }}</p>
+          <div v-if="['input','dialog','accordion','toast','date-reel'].includes(currentDoc.slug)" class="showcase fourth-detail"><FourthScenes :key="currentDoc.slug" :only="currentDoc.slug" english /></div>
           <div class="doc-tools"><a :href="'#' + currentDoc.slug">View live demo</a><a href="#/guide">Installation guide</a></div>
           <div class="notice">{{ currentDoc.note }} <a :href="'#' + currentDoc.slug">Demo operation in the component catalog</a></div>
           <h2 id="usage">put in your Vue Page</h2><p>Press first<a href="#/guide">Get started</a>Install the component package and put the example into Vue single file component.</p><CodeExample :code="currentDoc.code" />

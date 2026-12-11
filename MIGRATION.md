@@ -28,7 +28,32 @@ Select 的 createMorph 控制器保持原样；Slider / Switch / Checkbox 保留
 - Menu 已接入勾选、单选、分隔、标签和子菜单；复杂 RTL、动态嵌套布局与辅助技术仍需扩大验证。
 - Search 的排名、折叠、光学参数和高度弹簧驱动保持原版逻辑；查询与 layer 使用 v-model，图标使用字符串或 Vue 插槽。只保留远端 Promise 的活跃结果，IME 和 stale 请求已验证。普通文本自动 Swap 已接入 Button Group；任意 VNode 替换仍不是完整原版分支。
 
-## 尚待迁移
+## 第四批：已接入 Alpha 初版（2026-12-11）
+
+Input / Input Error、Dialog / Alert、Accordion（pills / tiles）、Toast、Date Reel（date / datetime / time）现已有原生 Vue 导出。没有新增 React 运行时。Input 复用液滴 Layer；Accordion 的 bindPills / bindTiles 原函数及引擎帧驱动、Date Reel 的 Reels 物理与绘制、Input 错误 springCurve、Toast 的 springEasing 与光学常量来自原版。新增函数完整性检查记录在 UPSTREAM.json，既有保护记录未修改。
+
+这批为组件初版接入，原版完整 API、组合和演示尚未迁完。验证入口为 playground/fourth-validation.html；它是交互夹具，不是原版演示还原证据。新增 FourthScenes.vue 已接入本地中英文组件目录和五个详情页，提供订阅、重命名 / Alert、Pills / Tiles、通知堆栈、日期 / 时间场景；这仍不代表全部原版演示已还原，线上状态见 LAUNCH.md 的最新部署记录。用法与差异见 docs/REMAINING_COMPONENTS.md。
+
+## 第四批本轮对照与补齐（2026-12-11）
+
+- Accordion：补回 Pills 标签退场 / 内容延迟入场、Tiles 模糊过渡、quick / 全局 tempo、可保持焦点的 previous / next / close 控制、collapsible 与延迟内容卸载。原 bindPills / bindTiles 与引擎帧驱动未改。网站恢复五柱与原版斋戒问答、15×13 / 13×11 网格。
+- Toast：补回原版渐进 haze 与 Reveal 头部、类型图标、队列默认最多显示 3 条、四方向拖动、暂停原因合并、F6 入口、不同位置的队列互斥、原位 update / promise，以及离场位置 / 缩放保留。拖动行为以本地 UI SDK 的轴锁定与阈值为参考，用原生 Pointer Events 适配；未复制或引入 UI SDK 运行时。
+- Date Reel：补回首次半可见时的 intro、日期段本地化排序、12 / 24 小时制、AM / PM、可选秒数、数字 / 方向键、min / max / required / unavailable 以及语言观察清理。原 Reels 物理 / drum 绘制与 DATE_REEL 常量保持原样；新增整类与常量完整性检查。
+- Dialog：按原版把 opacity 200ms ease-out 与 scale 600ms spring 分开，离场保持 150ms；补回初始焦点 / 选中、快速反向开合、可选非模态与 dismissal 开关。核实上游 Alert 只默认禁用 outside press，仍允许 Escape，修正了初版差异。
+- Input：补齐 host class / style 转发、原尺寸字体、组合输入、表单 reset、清空事件与校验描述同步；Error 保留原 spring / 离场参数，补重复 invalid 去重、匹配变化清理、延迟视觉消失后继续保留可访问消息，以及卸载后的异步保护。
+
+实际打开原版既有静态构建与 Vue 对照 Accordion：根容器均为 576×544，展开卡片均为 400×128，闭合 pill 高度均为 56。曾发现 Vue 继承网站 1.75 行高导致卡片高 140px，现按原版 1.5 恢复为 128px。原版字体为 Geist，Vetra 继承站点字体，闭合标签宽度仍存在约 1–2px 差异；这些几何检查与静态截图不构成全场景像素 / 逐帧一致结论。
+
+## 第四批仍待补齐的范围
+
+- 原版 React compound/controller/reason 协议没有逐字迁入；Vue 仍采用 model、items、slots 和独立队列。Input 尚无统一 Field 组件。
+- Dialog 的 inline 模态呈现、程序化 confirm 全套接口，以及所有原版堆叠组合仍待补齐；原生非模态与嵌套顶层只覆盖了记录中的检查路径。
+- Accordion 的 hidden-until-found、复杂嵌套 / RTL、任意动态内容、屏幕阅读器验证仍待扩大。
+- Toast 的全部自定义内容 / cancel / 操作策略与复杂队列组合仍有接口差异；移动软键盘、安全区和完整辅助技术行为仍需真实设备验证。
+- Date Reel 对不同历法、极端 locale、输入约束组合与辅助技术的验证仍不完整。当前 unavailable 接收 ISO 字符串，是 Vue 适配接口。
+- 五类组件有双语详情与主要原版对应场景；尚未完成每个原版变体的逐项还原，也没有真实 iOS / Android 认证或全场景性能结论。
+
+## 原待迁移范围（历史验收重点）
 
 | 原版组件 | 必须保留的重点 |
 | --- | --- |

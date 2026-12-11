@@ -12,7 +12,7 @@ GlassButton 使用默认插槽。GlassActionButton 使用字符串 `label` 属�
 
 GlassBadge 使用 `text` 属性。Card 默认插槽放内容，尺寸和内边距用用户自己的 CSS。Button 和 ActionButton 用 `material="tinted"` 加自己的 background/text color 设置有色玻璃。
 
-GlassInput、GlassDialog、GlassToast 等尚未迁移，不能虚构这些导出；见 MIGRATION.md。所有属性类型由 SFC 生成，安装后的声明文件是 API 依据。
+新增 Alpha 导出包括 GlassInput、GlassInputError、GlassDialog、GlassAccordion、GlassDateReel、GlassToaster 和 createGlassToaster；用法与差异见 docs/REMAINING_COMPONENTS.md。GlassToast 是内部实现，不能当作公开导出使用；不要虚构原版 compound/controller API。所有属性类型由 SFC 生成，安装后的声明文件是 API 依据。
 
 背景优先使用纯色、文字与普通 DOM 色块。原版快照不能准确捕获 CSS 渐变、滤镜、遮罩、旋转等。只在动态背景确有需要时开启 Card 的 `live`。不要为每个组件再创建 WebGL2 上下文。
 

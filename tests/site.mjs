@@ -4,12 +4,12 @@ import assert from'node:assert/strict'
 const base=process.env.VETRA_URL||'http://127.0.0.1:5186/Vetra-UI/'
 const html=await readFile('playground-dist/index.html','utf8')
 assert.match(html,/property="og:title"/);assert.match(html,/name="description"/)
-for(const name of['validation.html','third-validation.html']){let exists=false;try{await access('playground-dist/'+name);exists=true}catch{}assert.equal(exists,false)}
+for(const name of['validation.html','third-validation.html','fourth-validation.html']){let exists=false;try{await access('playground-dist/'+name);exists=true}catch{}assert.equal(exists,false)}
 const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--enable-unsafe-swiftshader']})
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[],badAssets=[]
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().includes('/assets/'))badAssets.push(r.url())})
- await page.goto(base);await page.getByRole('heading',{name:'让玻璃，折射整个页面。'}).waitFor();assert.equal(await page.locator('.stage-press').count(),0);await page.getByRole('slider',{name:'滑动，探索组件',exact:true}).press('End');await page.waitForURL('**/#/components');await page.locator('.stage-press').scrollIntoViewIfNeeded();await page.locator('.stage-press [data-glass-ready]').first().waitFor()
+ await page.addInitScript(()=>localStorage.setItem('vetra-ui-locale','zh-CN'));await page.goto(base);await page.getByRole('heading',{name:'让玻璃，折射整个页面。'}).waitFor();assert.equal(await page.locator('.stage-press').count(),0);await page.getByRole('slider',{name:'滑动，探索组件',exact:true}).press('End');await page.waitForURL('**/#/components');await page.locator('.stage-press').scrollIntoViewIfNeeded();await page.locator('.stage-press [data-glass-ready]').first().waitFor()
  assert.equal(await page.locator('pre,code').count(),0)
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  assert.equal(await page.locator('.site-footer').getByRole('link',{name:'开始使用',exact:true}).count(),1)

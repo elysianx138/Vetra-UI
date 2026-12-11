@@ -14,6 +14,8 @@ Vetra UI adapts Liquid Glass for Vue 3, preserving its WebGL2 rendering, refract
 
 Button, Action Button, Slide to Confirm, Tabs, Slider, Switch, Checkbox, Select, Button Group, Dropdown Menu, Popover, Menu, Search, Card, Badge and the Sweep transition. Layer, Lens, text Swap and Reveal are reusable building blocks. Explore the [live examples](https://vetra-ui.pages.dev/#/components).
 
+The current source also includes Alpha adapters for Input / Input Error, Dialog / Alert, Accordion, Toast and Date Reel (including time mode). See the [Vue usage and current differences](./docs/REMAINING_COMPONENTS.md). They have live examples and detail pages in the website source.
+
 ## Getting started
 
 Requires Vue `^3.5.0`, Node.js 20.19+ or 22.12+, and pnpm 10.8.1.
