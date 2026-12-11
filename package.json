@@ -47,6 +47,8 @@
     "test:package": "node tests/package.mjs",
     "perf:phone": "node tests/phone-profile.mjs",
     "test:engines": "node tests/browser-engines.mjs",
+    "test:smoke": "node tests/cross-platform-smoke.mjs",
+    "test:touch": "node tests/touch-smoke.mjs",
     "build:site": "node scripts/build-site.mjs",
     "test:site": "node tests/site.mjs"
   },

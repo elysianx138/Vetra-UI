@@ -63,3 +63,13 @@ Library build, SSR/integrity, playground and public-site builds passed. Main and
 ## Component documentation expansion
 
 Added 13 component detail pages linking to existing interactive examples. All 13 generated Vue examples were type-checked against local source; a 390px browser run visited and reloaded each new route, checked examples, overflow and page errors. This does not cover all API combinations or validate an independently installed package for each example.
+
+## 跨浏览器基础冒烟（2026-12-10）
+
+在 Windows 上使用本地开发站执行，390 × 844 视口。Chrome 158.0.8127.37、Edge 158.0.4370.61、Playwright WebKit 26.0 和 Playwright Firefox 144.0.2 均通过：语言自动选择与切换、Button、Slider / Switch / Slide to Confirm 的鼠标拖动、菜单、搜索、页面异常及浏览器控制台错误检查、组件目录水平溢出检查。后三类组件通过独立验证页面检查；验证页面不提供 favicon，测试排除其 favicon.ico 404。WebKit 与 Firefox 为 Playwright 测试构建，WebKit 不等于 macOS 或 iOS 的 Safari。
+
+Chrome 的移动端触摸模拟通过 Slider、Switch 和 Slide to Confirm 拖动；既有测试覆盖移动端 Select、嵌套菜单和 Search。中文输入法检查使用合成 composition 事件，不代表真实输入法验证。WebGL2 禁用与减少动态效果的降级交互通过；这些检查均不等于真实设备 GPU 测试。
+
+复现：先运行 `pnpm dev`（默认 127.0.0.1:5182），再运行 `pnpm test:smoke`、`pnpm test:touch`、`pnpm test:browser`、`pnpm test:engines` 和 `node tests/locale.mjs`。冒烟脚本需要安装 Chrome 和 Playwright WebKit / Firefox；Windows 上若存在 Edge 也会检查。可设置 `VETRA_ENGINE` 单独选择名称，或设置 `VETRA_URL` 使用其他开发站地址。触摸测试使用 Chrome DevTools 协议。
+
+尚未验证：macOS Safari / Chrome、Linux 上的实际浏览器、iPhone Safari、Android Chrome、真实触摸设备与真实中文输入法。不能将本次结果表述为这些平台或设备已通过。
