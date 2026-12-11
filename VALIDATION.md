@@ -102,3 +102,5 @@ Validate 48776459883 已通过既有三轮浏览器检查，第四批夹具在�
 Validate 48777283252 已通过完整 test:browser 和 Accordion 专项，Toast swipe 专项超时；检查测试坐标发现，其顶部通知的向上拖动坐标从中心约 y=50 移到 y=-15，越出浏览器视口；测试改用仍超过 40px 阈值且留在视口内的 45px 上拖，并逐方向记录结果，避免依赖视口外的合成 mouseup 行为。
 
 生产构建复现进一步确定：第四批 validation 入口漏了直接 CSS import，开发模式通过 barrel 自动带入样式，但生产摇树后没有保留；Toast 成为文档流内容，测试鼠标坐标落在视口外的 HTML 上，因此实际没有命中通知。这才是 Toast 专项持续超时的根因；前述坐标修正只是测试健壮性改进，不能替代根因。现按其他 validation 入口显式导入 src/style.css，并在指针测试前断言 Toast 的 computed position 为 fixed。公开网站和消费项目原本就有显式 CSS 导入。
+
+CSS 修复后的 Validate 48780932238 暴露 reel 测试在入场 / 弹簧未停时接着滚动的时机假设（语义值已为 31，但可见位置仍在途中，wheel 正确接住当前位置）。现先等待选中行到达中心，再检查 wheel 加一；错误 pill 退出也等待实际移除，不依赖单一机器帧速。另补测全局 tempo，并将 Accordion 可选 quick 的默认值显式保留 undefined，避免 Vue 的 Boolean 缺省转换阻止全局继承。

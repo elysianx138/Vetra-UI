@@ -6,7 +6,7 @@ import { onGlassTempo, tempoOf, type GlassTempo } from '../core/engine'
 import { bindPills,bindTiles,OPTICS,DARK,ROOM,SLACK,PILLS,TILES,STIFFNESS,DAMPING,TILES_QUICK } from '../core/accordion'
 import type { GlassOptics } from '../core/layer'
 export type GlassAccordionEntry={value:string;title:string;content?:string;disabled?:boolean}
-const props=withDefaults(defineProps<{items:GlassAccordionEntry[];modelValue?:string[];defaultValue?:string[];multiple?:boolean;variant?:'pills'|'tiles';bounce?:boolean;quick?:boolean;tempo?:GlassTempo;controls?:boolean;collapsible?:boolean;keepMounted?:boolean;previousLabel?:string;nextLabel?:string;closeLabel?:string;tint?:number;blur?:number;optics?:GlassOptics}>(),{variant:'pills',bounce:true,collapsible:true,previousLabel:'Previous',nextLabel:'Next',closeLabel:'Close',tint:.6,blur:10.25})
+const props=withDefaults(defineProps<{items:GlassAccordionEntry[];modelValue?:string[];defaultValue?:string[];multiple?:boolean;variant?:'pills'|'tiles';bounce?:boolean;quick?:boolean;tempo?:GlassTempo;controls?:boolean;collapsible?:boolean;keepMounted?:boolean;previousLabel?:string;nextLabel?:string;closeLabel?:string;tint?:number;blur?:number;optics?:GlassOptics}>(),{variant:'pills',quick:undefined,bounce:true,collapsible:true,previousLabel:'Previous',nextLabel:'Next',closeLabel:'Close',tint:.6,blur:10.25})
 const emit=defineEmits<{'update:modelValue':[value:string[]]}>()
 const own=ref(props.defaultValue??[]),root=ref<HTMLElement>(),id=useId()
 const selected=computed(()=>props.modelValue??own.value)
