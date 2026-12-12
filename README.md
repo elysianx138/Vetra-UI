@@ -51,6 +51,10 @@ const saved = ref(false)
 
 Import `vetra-ui/style.css` explicitly. No global plugin registration is required.
 
+## Application templates
+
+The source includes a music player template with working audio, local file import and pointer-driven water refraction. Run the playground and open `/#/templates`. See the [music template guide](./docs/MUSIC_TEMPLATE.md) for setup, customization, assets and limits. This is an Alpha template in the repository.
+
 ## Local development
 
 ```sh

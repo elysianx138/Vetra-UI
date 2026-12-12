@@ -1,5 +1,11 @@
 # Validation
 
+## Music application template
+
+The template gallery and music player passed local library/playground builds, source-integrity/SSR tests and the existing browser regressions. `pnpm test:templates` covers desktop, touch viewport, reduced motion and unavailable WebGL2. Checks exercise playback, seek, volume, repeat, shuffle queue consistency, local file import, idle water rendering and URL cleanup after route unmount. The same template checks passed against the public production build on a local preview server. The new check is included in the existing Validate workflow. Hosted CI results remain separate from these local results.
+
+Tests use headless Chrome with software GPU, including a 390px touch viewport. Real iOS/Android performance, screen readers, full dynamic snapshot parity and context-loss recovery are not certified. Public build reports a large shared JavaScript chunk warning, while the player itself loads on demand. Audio meter bars remain decorative. Template integration and asset notes are documented in docs/MUSIC_TEMPLATE.md.
+
 ## Unreleased — upstream demo correction
 
 The previous custom showcase was not a visual parity check. The current gallery follows the upstream demo source layouts/data/icons and separates morph, stretch and grow examples. Added browser coverage for whole-group popup ownership, a single shared canvas, group-centered positioning, keyboard opening, disabled-trigger behavior and focus restoration. Local library/showcase builds, source/SSR checks, browser regressions and the repository-subpath site check passed. A real tarball consumer also passed types, bundle and SSR checks. Restored source menu dimensions and the neutral grid background after comparison with the upstream local docs page.

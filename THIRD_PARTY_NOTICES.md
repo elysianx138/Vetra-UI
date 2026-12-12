@@ -26,6 +26,8 @@ The documentation layout and organisation follow the Liquid Glass site: a slide-
 
 ## Vetra UI additions
 
+The music application template in playground/music combines existing Vetra UI components with a separate pointer-driven height-field water effect. Its source is distributed under the repository MIT license. It does not replace or claim authorship of inherited Liquid Glass rendering or motion. The garden.webp wallpaper was AI-generated for this template. The four MP3 demo tracks are generated from sine harmonics by scripts/generate-music-demo.py without external recording samples. Kiln & Moss, Garden Hours and track titles are demo names. The supplied visual reference was observed for layout and movement, without copying its assets or code.
+
 Vue lifecycle adapters, Vue component integration, packaging, playground and validation are distributed under the MIT terms in LICENSE. Original authorship of inherited shader and motion code is not claimed by Vetra UI.
 
 ## Remaining component adapters

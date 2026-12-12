@@ -44,6 +44,7 @@
     "build:playground": "vue-tsc --noEmit -p playground/tsconfig.json && vite build --config playground/vite.config.ts",
     "test": "node tests/source-integrity.mjs && node tests/ssr.mjs",
     "prepack": "pnpm build",
+    "test:templates": "node tests/music-template.mjs",
     "test:browser": "node tests/browser.mjs && node tests/second-wave.mjs && node tests/third-wave.mjs && node tests/fourth-wave.mjs",
     "test:package": "node tests/package.mjs",
     "perf:phone": "node tests/phone-profile.mjs",

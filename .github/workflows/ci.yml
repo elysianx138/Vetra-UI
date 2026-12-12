@@ -25,6 +25,7 @@ jobs:
           pnpm exec vite preview --config playground/vite.config.ts --host 127.0.0.1 --port 5182 > /tmp/vetra-preview.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:5182/ >/dev/null && break; sleep 1; done
           pnpm test:browser
+          pnpm test:templates
           pnpm test:parity
       - uses: actions/upload-artifact@v4
         if: always()

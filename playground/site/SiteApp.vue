@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { defineAsyncComponent } from 'vue'
+const Player = defineAsyncComponent(() => import('../music/Player.vue'))
+import ApplicationTemplates from './ApplicationTemplates.vue'
 import FourthScenes from '../FourthScenes.vue'
 import Showcase from '../App.vue'
 import ReferenceGrid from '../ReferenceGrid.vue'
@@ -18,7 +21,7 @@ const filtered = computed(() => catalog.filter(c => (c.name + c.use).toLowerCase
 const currentDoc = computed(() => componentDocs.find(doc => route.value === '/components/' + doc.slug))
 const isButton = computed(() => route.value === '/components/button')
 const isDropdown = computed(() => route.value === '/components/dropdown')
-const title = computed(() => ({ '/': '让玻璃，折射整个页面。', '/components': '找到适合你的玻璃组件', '/guide': '从第一个按钮开始', '/faq': '遇到问题，从这里排查', '/ai': '让 AI 用对组件', '/compatibility': '兼容、性能与来源' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : currentDoc.value?.name ?? '这个页面还不存在')))
+const title = computed(() => ({ '/templates': '应用模板', '/music': '音乐播放器', '/': '让玻璃，折射整个页面。', '/components': '找到适合你的玻璃组件', '/guide': '从第一个按钮开始', '/faq': '遇到问题，从这里排查', '/ai': '让 AI 用对组件', '/compatibility': '兼容、性能与来源' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : currentDoc.value?.name ?? '这个页面还不存在')))
 async function syncRoute() {
   const hash = window.location.hash.slice(1)
   route.value = hash.startsWith('/') ? hash.split('?')[0] : hash ? '/components' : '/'
@@ -49,14 +52,15 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
 </script>
 <template>
   <a class="skip-link" href="#content" @click.prevent="focusContent()">跳到主要内容</a>
-  <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="主导航"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">组件</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">使用说明</a><a href="#/ai">AI 接入</a><a :href="repo">GitHub</a></nav><button class="language-toggle" type="button" @click="setLocale(locale === 'en' ? 'zh-CN' : 'en')" :aria-label="locale === 'en' ? 'Switch to Chinese' : 'Switch to English'">{{ locale === 'en' ? '中文' : 'English' }}</button><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">目录</button></header>
-  <div class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown || currentDoc }">
+  <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="主导航"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">组件</a><a href="#/templates" @click="drawer = false" :aria-current="['/templates', '/music'].includes(route) ? 'page' : undefined">应用模板</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">使用说明</a><a href="#/ai">AI 接入</a><a :href="repo">GitHub</a></nav><button class="language-toggle" type="button" @click="setLocale(locale === 'en' ? 'zh-CN' : 'en')" :aria-label="locale === 'en' ? 'Switch to Chinese' : 'Switch to English'">{{ locale === 'en' ? '中文' : 'English' }}</button><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">目录</button></header>
+  <Player v-if="route === '/music'" id="content" tabindex="-1" embedded :english="locale === 'en'" />
+  <div v-show="route !== '/music' || drawer" class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown || currentDoc }">
     <aside v-if="route !== '/' || drawer" id="site-directory" class="site-sidebar" :class="{ 'drawer-open': drawer }" aria-label="文档目录">
-      <p class="nav-label">开始使用</p><a href="#/guide">安装与第一个组件</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a><a href="#/compatibility">兼容与许可</a>
+      <p class="nav-label">开始使用</p><a href="#/templates" @click="drawer = false" :aria-current="['/templates', '/music'].includes(route) ? 'page' : undefined">应用模板</a><a href="#/guide">安装与第一个组件</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a><a href="#/compatibility">兼容与许可</a>
       <p class="nav-label">组件</p><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug" :aria-current="route === '/components/' + c.slug ? 'page' : undefined">{{ c.name }}</a>
 
     </aside>
-    <main id="content" class="site-content" tabindex="-1">
+    <main v-if="route !== '/music'" id="content" class="site-content" tabindex="-1">
       <template v-if="route === '/'">
         <section class="site-hero"><span class="version-pill">0.3.0 Alpha · 原生 Vue</span><h1>让玻璃，折射整个页面。</h1><p class="hero-copy">Vue 3 组件，WebGL2 绘制。保留真实的液态形变与弹簧运动。</p><div class="landing-slide"><GlassSlideToConfirm label="滑动，探索组件" pending-label="正在打开" success-label="开始探索" :confirm="explore" :hint="false" :shimmer="false" size="xl" /></div><a class="hero-text-link" href="#/guide">第一次使用？从这里开始</a></section>
         <section class="landing-section"><div class="landing-section-heading"><h2>各司其职的玻璃组件。</h2><p>按压、融合、游走、展开。选一个，亲手试试。</p></div><div class="component-name-list"><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></div><a class="secondary-link" href="#/components">所有组件</a></section>
@@ -65,7 +69,8 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
       </template>
       <template v-else>
         <p class="eyebrow">{{ isButton || isDropdown || currentDoc ? 'COMPONENTS / 原生 VUE' : 'VETRA UI / DOCUMENTATION' }}</p><h1>{{ title }}</h1>
-        <template v-if="route === '/components'">
+        <ApplicationTemplates v-if="route === '/templates'" :english="locale === 'en'" />
+        <template v-else-if="route === '/components'">
           <p class="lead">点击、拖动、输入，找到适合你界面的交互。</p>
           <label class="catalog-search">搜索组件<input v-model="filter" type="search" placeholder="例如：按钮、Search、下拉" /></label>
           <nav class="component-name-list compact-list" aria-label="筛选结果"><a v-for="c in filtered" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><div v-show="!filter" class="component-live-grid"><Showcase /></div><p v-if="!filtered.length" role="status">没有匹配的组件，请尝试英文名称或用途。</p>
@@ -116,5 +121,5 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
       </template>
     </main><aside v-if="isButton || isDropdown" class="page-toc" aria-label="本页章节"><p>本页内容</p><a href="#" @click.prevent="scrollSection('demo')">演示与代码</a><a href="#" @click.prevent="scrollSection('usage')">安装与用法</a><a href="#" @click.prevent="scrollSection('api')">API 参考</a><a href="#" @click.prevent="focusContent(); scrollSection('content')">返回顶部</a><div class="toc-help"><strong>第一次用 Vue？</strong><p>跟着指南，把第一个按钮放进项目。</p><a href="#/guide">开始使用</a></div></aside>
   </div>
-  <footer class="site-footer"><div><a class="brand" href="#/">Vetra<span>UI</span></a><p>原生 Vue 液态玻璃组件。<br>0.3.0-alpha.0 · MIT</p></div><nav aria-label="指南"><strong>文档</strong><a href="#/guide">开始使用</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a></nav><nav aria-label="组件链接"><strong>组件</strong><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><nav aria-label="来源"><strong>资源与来源</strong><a href="#/compatibility">兼容与 MIT 许可</a><a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass · 原版</a><a :href="repo">GitHub</a><p>基于 Bilal Abdullah Gürşen<br>的开源渲染与运动底座。</p></nav></footer>
+  <footer v-if="route !== '/music'" class="site-footer"><div><a class="brand" href="#/">Vetra<span>UI</span></a><p>原生 Vue 液态玻璃组件。<br>0.3.0-alpha.0 · MIT</p></div><nav aria-label="指南"><strong>文档</strong><a href="#/guide">开始使用</a><a href="#/faq">常见问题</a><a href="#/ai">AI 接入</a></nav><nav aria-label="组件链接"><strong>组件</strong><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><nav aria-label="来源"><strong>资源与来源</strong><a href="#/compatibility">兼容与 MIT 许可</a><a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass · 原版</a><a :href="repo">GitHub</a><p>基于 Bilal Abdullah Gürşen<br>的开源渲染与运动底座。</p></nav></footer>
 </template>

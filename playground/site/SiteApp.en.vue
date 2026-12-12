@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { defineAsyncComponent } from 'vue'
+const Player = defineAsyncComponent(() => import('../music/Player.vue'))
+import ApplicationTemplates from './ApplicationTemplates.vue'
 import FourthScenes from '../FourthScenes.vue'
 import Showcase from '../App.en.vue'
 import ReferenceGrid from '../ReferenceGrid.vue'
@@ -18,7 +21,7 @@ const filtered = computed(() => catalog.filter(c => (c.name + c.use).toLowerCase
 const currentDoc = computed(() => componentDocs.find(doc => route.value === '/components/' + doc.slug))
 const isButton = computed(() => route.value === '/components/button')
 const isDropdown = computed(() => route.value === '/components/dropdown')
-const title = computed(() => ({ '/': 'Glass that moves with you.', '/components': 'Find the right glass component for you', '/guide': 'Start with the first button', '/faq': 'If you encounter a problem, troubleshoot it here', '/ai': 'Use Vetra UI with AI', '/compatibility': 'Compatibility, performance and sources' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : currentDoc.value?.name ?? 'This page does not exist yet')))
+const title = computed(() => ({ '/templates': 'Application Templates', '/music': 'Music', '/': 'Glass that moves with you.', '/components': 'Find the right glass component for you', '/guide': 'Start with the first button', '/faq': 'If you encounter a problem, troubleshoot it here', '/ai': 'Use Vetra UI with AI', '/compatibility': 'Compatibility, performance and sources' }[route.value] || (isButton.value ? 'Button' : isDropdown.value ? 'Dropdown Menu' : currentDoc.value?.name ?? 'This page does not exist yet')))
 async function syncRoute() {
   const hash = window.location.hash.slice(1)
   route.value = hash.startsWith('/') ? hash.split('?')[0] : hash ? '/components' : '/'
@@ -49,14 +52,15 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
 </script>
 <template>
   <a class="skip-link" href="#content" @click.prevent="focusContent()">Skip to main content</a>
-  <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="Main navigation"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">components</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">Instructions for use</a><a href="#/ai">AI Access</a><a :href="repo">GitHub</a></nav><button class="language-toggle" type="button" @click="setLocale(locale === 'en' ? 'zh-CN' : 'en')" :aria-label="locale === 'en' ? 'Switch to Chinese' : 'Switch to English'">{{ locale === 'en' ? '中文' : 'English' }}</button><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">Directory</button></header>
-  <div class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown || currentDoc }">
+  <header class="site-header"><a class="brand" href="#/"><img class="brand-icon" :src="logoUrl" width="24" height="24" alt="" aria-hidden="true"><span class="brand-name">Vetra<strong>UI</strong></span><small>VUE 3</small></a><nav aria-label="Main navigation"><a href="#/components" :aria-current="route === '/components' ? 'page' : undefined">components</a><a href="#/templates" @click="drawer = false" :aria-current="['/templates', '/music'].includes(route) ? 'page' : undefined">Application Templates</a><a href="#/guide" :aria-current="route === '/guide' ? 'page' : undefined">Instructions for use</a><a href="#/ai">AI Access</a><a :href="repo">GitHub</a></nav><button class="language-toggle" type="button" @click="setLocale(locale === 'en' ? 'zh-CN' : 'en')" :aria-label="locale === 'en' ? 'Switch to Chinese' : 'Switch to English'">{{ locale === 'en' ? '中文' : 'English' }}</button><button class="mobile-toggle" :aria-expanded="drawer" aria-controls="site-directory" @click="drawer = !drawer">Directory</button></header>
+  <Player v-if="route === '/music'" id="content" tabindex="-1" embedded :english="locale === 'en'" />
+  <div v-show="route !== '/music' || drawer" class="site-layout" :class="{ 'home-layout': route === '/', 'catalog-layout': route === '/components', 'article-layout': isButton || isDropdown || currentDoc }">
     <aside v-if="route !== '/' || drawer" id="site-directory" class="site-sidebar" :class="{ 'drawer-open': drawer }" aria-label="Document directory">
-      <p class="nav-label">Get started</p><a href="#/guide">Installation and first component</a><a href="#/faq">FAQ</a><a href="#/ai">AI Access</a><a href="#/compatibility">Compatibility and licensing</a>
+      <p class="nav-label">Get started</p><a href="#/templates" @click="drawer = false" :aria-current="['/templates', '/music'].includes(route) ? 'page' : undefined">Application Templates</a><a href="#/guide">Installation and first component</a><a href="#/faq">FAQ</a><a href="#/ai">AI Access</a><a href="#/compatibility">Compatibility and licensing</a>
       <p class="nav-label">components</p><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug" :aria-current="route === '/components/' + c.slug ? 'page' : undefined">{{ c.name }}</a>
 
     </aside>
-    <main id="content" class="site-content" tabindex="-1">
+    <main v-if="route !== '/music'" id="content" class="site-content" tabindex="-1">
       <template v-if="route === '/'">
         <section class="site-hero"><span class="version-pill">0.3.0 Alpha · Native Vue</span><h1>Glass that moves with you.</h1><p class="hero-copy">Vue 3 components with WebGL2 refraction, fluid shapes, and spring motion.</p><div class="landing-slide"><GlassSlideToConfirm label="Slide to explore components" pending-label="Opening" success-label="Start exploring" :confirm="explore" :hint="false" :shimmer="false" size="xl" /></div><a class="hero-text-link" href="#/guide">New here? Start with the guide</a></section>
         <section class="landing-section"><div class="landing-section-heading"><h2>Glass components for every interaction.</h2><p>Press, drag, merge, and expand. Pick a component and try it.</p></div><div class="component-name-list"><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></div><a class="secondary-link" href="#/components">All components</a></section>
@@ -65,7 +69,8 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
       </template>
       <template v-else>
         <p class="eyebrow">{{ isButton || isDropdown || currentDoc ? 'COMPONENTS / Native VUE' : 'VETRA UI / DOCUMENTATION' }}</p><h1>{{ title }}</h1>
-        <template v-if="route === '/components'">
+        <ApplicationTemplates v-if="route === '/templates'" :english="locale === 'en'" />
+        <template v-else-if="route === '/components'">
           <p class="lead">Click, drag, and type to find the interaction that suits your interface.</p>
           <label class="catalog-search">Search component<input v-model="filter" type="search" placeholder="For example: button, Search, drop down" /></label>
           <nav class="component-name-list compact-list" aria-label="Filter results"><a v-for="c in filtered" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><div v-show="!filter" class="component-live-grid"><Showcase /></div><p v-if="!filtered.length" role="status">No matching component, please try English name or usage.</p>
@@ -117,5 +122,5 @@ const repo = 'https://github.com/elysianx138/Vetra-UI'
       </template>
     </main><aside v-if="isButton || isDropdown" class="page-toc" aria-label="Chapters on this page"><p>Contents of this page</p><a href="#" @click.prevent="scrollSection('demo')">Demo and code</a><a href="#" @click.prevent="scrollSection('usage')">Installation and usage</a><a href="#" @click.prevent="scrollSection('api')">API Reference</a><a href="#" @click.prevent="focusContent(); scrollSection('content')">Back to top</a><div class="toc-help"><strong>First time using Vue?</strong><p>Follow the guide and put the first button into the project.</p><a href="#/guide">Get started</a></div></aside>
   </div>
-  <footer class="site-footer"><div><a class="brand" href="#/">Vetra<span>UI</span></a><p>Native Vue liquid glass components.<br>0.3.0-alpha.0 · MIT</p></div><nav aria-label="Guide"><strong>Documentation</strong><a href="#/guide">Get started</a><a href="#/faq">FAQ</a><a href="#/ai">AI Access</a></nav><nav aria-label="Component link"><strong>components</strong><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><nav aria-label="Source"><strong>Resources and Sources</strong><a href="#/compatibility">Compatible with MIT permission</a><a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass · Original</a><a :href="repo">GitHub</a><p>Based on Bilal Abdullah Gürşen<br>Open source rendering and motion base.</p></nav></footer>
+  <footer v-if="route !== '/music'" class="site-footer"><div><a class="brand" href="#/">Vetra<span>UI</span></a><p>Native Vue liquid glass components.<br>0.3.0-alpha.0 · MIT</p></div><nav aria-label="Guide"><strong>Documentation</strong><a href="#/guide">Get started</a><a href="#/faq">FAQ</a><a href="#/ai">AI Access</a></nav><nav aria-label="Component link"><strong>components</strong><a v-for="c in catalog" :key="c.slug" :href="c.detail ? '#/components/' + c.slug : '#' + c.slug">{{ c.name }}</a></nav><nav aria-label="Source"><strong>Resources and Sources</strong><a href="#/compatibility">Compatible with MIT permission</a><a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass · Original</a><a :href="repo">GitHub</a><p>Based on Bilal Abdullah Gürşen<br>Open source rendering and motion base.</p></nav></footer>
 </template>

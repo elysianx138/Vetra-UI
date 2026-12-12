@@ -22,6 +22,10 @@ Vetra UI 基于 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) 二�
 
 源码中另已接入 Input / Input Error、Dialog / Alert、Accordion、Toast、Date Reel（含时间模式）的 Alpha 初版，见 [Vue 用法与当前差异](./docs/REMAINING_COMPONENTS.md)。这批已接入网站组件演示与详情页。
 
+## 应用模板
+
+源码现包含音乐播放器模板，组合玻璃控件、真实音频播放、本机导入与鼠标水波。启动本地 playground 后打开 `/#/templates`。替换内容、接入项目及素材说明见[音乐播放器模板指南](./docs/MUSIC_TEMPLATE.md)。当前为仓库内 Alpha 模板。
+
 ## 组件
 
 | 用途 | 组件 |
